@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071827">
+  <title>Камушек — портфолио</title>
+  <style>
+    :root {
+      --bg: #061522;
+      --panel: rgba(13, 37, 54, .88);
+      --line: rgba(115, 204, 231, .18);
+      --text: #eaf8ff;
+      --muted: #9ab8c9;
+      --cyan: #75e0f2;
+      --blue: #39bce7;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: auto; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      background:
+        radial-gradient(ellipse at 75% 0%, rgba(24, 114, 147, .34), transparent 38%),
+        radial-gradient(ellipse at 0% 50%, rgba(14, 73, 105, .22), transparent 38%),
+        linear-gradient(160deg, #061522, #092337 55%, #061522);
+    }
+    a { color: inherit; }
+    .wrap { width: min(1050px, calc(100% - 32px)); margin: auto; }
+    header {
+      display: flex; justify-content: flex-end; align-items: center;
+      padding: 22px 0; gap: 16px;
+    }
+    nav { display: flex; gap: 18px; color: var(--muted); font-size: 14px; }
+    nav a { text-decoration: none; }
+    nav a:hover { color: var(--cyan); }
+    .hero {
+      min-height: 390px; display: grid; grid-template-columns: 1.15fr .85fr;
+      align-items: center; gap: 32px; padding: 45px 0 55px;
+    }
+    .eyebrow {
+      display: inline-flex; border: 1px solid var(--line); border-radius: 99px;
+      padding: 7px 12px; color: var(--cyan); font-size: 12px; letter-spacing: 1.4px;
+      background: rgba(10, 43, 62, .55);
+    }
+    h1 { font-size: clamp(38px, 7vw, 66px); line-height: 1.04; margin: 18px 0 14px; letter-spacing: -2px; }
+    .hero p { color: var(--muted); font-size: 17px; max-width: 560px; line-height: 1.7; }
+    .actions { display: flex; gap: 11px; flex-wrap: wrap; margin-top: 24px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 11px 17px; border-radius: 13px;
+      text-decoration: none; font-weight: 750; font-size: 14px;
+      background: linear-gradient(135deg, #7be8f5, #39bce7); color: #042032;
+      box-shadow: 0 9px 24px #32b8df22;
+    }
+    .btn.secondary { background: #12364c; color: var(--text); border: 1px solid var(--line); box-shadow: none; }
+    .portrait {
+      min-height: 285px; display: grid; place-items: center; position: relative;
+      border: 1px solid var(--line); border-radius: 28px; overflow: hidden;
+      background: radial-gradient(circle at 50% 40%, #17617a, #0b2a40 65%, #081c2c);
+      box-shadow: 0 22px 65px #0004;
+    }
+    .portrait::before, .portrait::after {
+      content: ""; position: absolute; border: 1px solid #8ce9f322; border-radius: 50%;
+      width: 260px; height: 260px;
+    }
+    .portrait::after { width: 340px; height: 340px; }
+    .portrait img {
+      position: relative; z-index: 1; display: block; width: min(82%, 330px);
+      max-height: 320px; object-fit: contain; filter: drop-shadow(0 18px 25px #0005);
+    }
+    .section { padding: 28px 0 35px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 15px; margin-bottom: 17px; }
+    h2 { font-size: clamp(24px, 4vw, 32px); margin: 0; letter-spacing: -.7px; }
+    .section-head p { color: var(--muted); margin: 5px 0 0; font-size: 14px; }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 19px;
+      padding: 21px; box-shadow: 0 8px 22px #0002;
+    }
+    .card:hover { border-color: #60d4ed66; }
+    .card-top { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+    h3 { margin: 0; font-size: 19px; }
+    .status {
+      flex: 0 0 auto; border-radius: 99px; padding: 5px 9px; font-size: 11px;
+      color: #a7edfa; background: #16465b; border: 1px solid #2d7288;
+    }
+    .status.released { color: #a8f4ca; background: #124334; border-color: #24684d; }
+    .status.paused { color: #ffdaa0; background: #4a351b; border-color: #785526; }
+    .card p { color: var(--muted); line-height: 1.65; margin: 13px 0 18px; white-space: pre-wrap; }
+    .card .btn { min-height: 39px; padding: 9px 13px; font-size: 13px; }
+    .update-box {
+      border: 1px solid var(--line); border-radius: 19px; padding: 20px;
+      background: linear-gradient(120deg, rgba(20, 77, 101, .65), rgba(11, 34, 51, .9));
+    }
+    .update-box p { color: var(--muted); line-height: 1.65; white-space: pre-wrap; }
+    .news-list { display: grid; gap: 12px; }
+    .news { padding: 17px 19px; border: 1px solid var(--line); border-radius: 16px; background: #0c2638cc; }
+    .news time { color: var(--cyan); font-size: 12px; }
+    .news h3 { margin: 5px 0 6px; }
+    .news p { color: var(--muted); margin: 0; line-height: 1.6; white-space: pre-wrap; }
+    .empty { color: var(--muted); font-size: 14px; }
+    footer { border-top: 1px solid var(--line); margin-top: 30px; padding: 23px 0 35px; color: #7899ad; font-size: 13px; text-align: center; }
+    @media (max-width: 700px) {
+      .hero { grid-template-columns: 1fr; padding: 35px 0 28px; gap: 22px; }
+      .portrait { min-height: 230px; }
+      .portrait img { max-height: 245px; }
+      .cards { grid-template-columns: 1fr; }
+      header { align-items: flex-start; }
+      nav { gap: 11px; flex-wrap: wrap; justify-content: end; font-size: 12px; }
+    }
+    @media (max-width: 430px) {
+      .wrap { width: min(100% - 24px, 1050px); }
+      header { flex-direction: column; }
+      nav { justify-content: flex-start; }
+      .card { padding: 17px; }
+      .card-top { flex-direction: column; }
+    }
+  
+    html, body { min-height: 100%; }
+    body {
+      background: transparent;
+      position: relative;
+      isolation: isolate;
+    }
+    #kamushek-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .wrap {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Плавная смена цвета текста и аккуратная контрастная обводка. */
+    .adaptive-text {
+      -webkit-text-stroke: 0.65px var(--adaptive-stroke, rgba(125, 225, 255, .72));
+      paint-order: stroke fill;
+      text-shadow: 0 1px 7px var(--adaptive-glow, rgba(0, 20, 42, .42));
+      transition:
+        color 1.35s cubic-bezier(.22, .61, .36, 1),
+        -webkit-text-stroke-color 1.35s cubic-bezier(.22, .61, .36, 1),
+        text-shadow 1.35s cubic-bezier(.22, .61, .36, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .adaptive-text { transition-duration: .01ms; }
+    }
+
+</style>
+</head>
+<body>
+  <canvas id="kamushek-bg" aria-hidden="true"></canvas>
+
+  <div class="wrap">
+    <header>
+      <nav>
+        <a href="#projects">Проекты</a>
+        <a href="#updates">Обновления</a>
+        <a href="#news">Новости</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <span class="eyebrow">МОЁ ПОРТФОЛИО</span>
+          <h1>Привет, я Камушек</h1>
+          <p>Здесь собраны мои проекты, эксперименты и новости об их разработке.</p>
+          <div class="actions">
+            <a class="btn" href="#projects">Мои проекты <span>↘</span></a>
+            <a class="btn secondary" href="https://github.com/mrazigde-cloud" target="_blank" rel="noopener">Мой GitHub ↗</a>
+          </div>
+        </div>
+        <div class="portrait">
+          <img src="assets/character.png" alt="Персонаж Камушка"
+               onerror="this.style.display='none';document.getElementById('imageFallback').style.display='block'">
+          <div id="imageFallback" style="display:none;position:absolute;z-index:2;text-align:center;color:#b9eefa;padding:20px">
+            <div style="font-size:52px">🌊</div>
+            <b>Изображение не загрузилось</b>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="section-head"><div><h2>Мои проекты</h2><p>То, над чем я работаю</p></div></div>
+        <div class="cards" id="projectCards">
+          <article class="card"><h3>Hydra Client for DDNet</h3><p>Описание проекта скоро появится.</p></article>
+          <article class="card"><h3>Google not api</h3><p>Описание проекта скоро появится.</p></article>
+        </div>
+      </section>
+
+      <section class="section" id="updates">
+        <div class="section-head"><div><h2>Обновления</h2><p>Что вышло и что планируется</p></div></div>
+        <div class="update-box" id="updateBox"><span class="status">Скоро выйдет</span><p>Здесь появится информация о ближайшем обновлении.</p></div>
+      </section>
+
+      <section class="section" id="news">
+        <div class="section-head"><div><h2>Новости</h2><p>Последние события проектов</p></div></div>
+        <div class="news-list" id="newsList"><p class="empty">Новостей пока нет.</p></div>
+      </section>
+    </main>
+    <footer>© Камушек · Сделано с интересом к разработке</footer>
+  </div>
+
+  <script>
+    const DATA_URL = 'site-data.json';
+
+    function escapeText(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[char]));
+    }
+
+    function statusClass(status) {
+      if (status === 'Обновление вышло') return 'released';
+      if (status === 'На паузе') return 'paused';
+      return '';
+    }
+
+    function render(data) {
+      const projects = Array.isArray(data.projects) ? data.projects : [];
+      const projectCards = document.getElementById('projectCards');
+
+      if (projects.length) {
+        projectCards.innerHTML = projects.map(project => {
+          const url = String(project.url || '');
+          const safeUrl = /^https:\/\/[a-z0-9.-]+/i.test(url) ? url : '';
+          return `
+            <article class="card">
+              <div class="card-top">
+                <h3>${escapeText(project.name)}</h3>
+                <span class="status ${statusClass(project.status)}">${escapeText(project.status || 'В разработке')}</span>
+              </div>
+              <p>${escapeText(project.description || 'Описание пока не добавлено.')}</p>
+              ${safeUrl ? `<a class="btn secondary" href="${escapeText(safeUrl)}" target="_blank" rel="noopener">Открыть проект ↗</a>` : ''}
+            </article>`;
+        }).join('');
+      }
+
+      if (data.update) {
+        const update = data.update;
+        document.getElementById('updateBox').innerHTML = `
+          <span class="status ${statusClass(update.status)}">${escapeText(update.status || 'В разработке')}</span>
+          ${update.title ? `<h3 style="margin-top:12px">${escapeText(update.title)}</h3>` : ''}
+          <p>${escapeText(update.description || 'Подробности скоро появятся.')}</p>
+          ${update.date ? `<small style="color:#8eafc0">${escapeText(update.date)}</small>` : ''}`;
+      }
+
+      const news = Array.isArray(data.news) ? data.news : [];
+      document.getElementById('newsList').innerHTML = news.length
+        ? news.map(item => `<article class="news">
+            <time>${escapeText(item.date || '')}</time>
+            <h3>${escapeText(item.title || 'Новость')}</h3>
+            <p>${escapeText(item.text || '')}</p>
+          </article>`).join('')
+        : '<p class="empty">Новостей пока нет.</p>';
+    }
+
+    fetch(DATA_URL, { cache: 'no-store' })
+      .then(response => {
+        if (!response.ok) throw new Error('Файл данных пока не опубликован');
+        return response.json();
+      })
+      .then(render)
+      .catch(error => console.info('Используются стандартные данные портфолио:', error.message));
+  </script>
+
+  <script>
+(() => {
+  const canvas = document.getElementById('kamushek-bg');
+  const ctx = canvas.getContext('2d');
+
+  let width = 0;
+  let height = 0;
+  let dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.25 : 1.6);
+  let time = 0;
+  let lastFrame = 0;
+  let lastTextCheck = 0;
+  let frameStep = 1;
+
+  // Фоновый canvas обновляется на каждом requestAnimationFrame без лимита FPS.
+  // Движение рассчитывается по фактическому времени между кадрами.
+
+  // Проверяем яркость фона под основными надписями, а не всего экрана.
+  const adaptiveText = [...document.querySelectorAll(
+    'nav a, .hero h1, .hero p, .section-head h2, .section-head p, footer'
+  )];
+  adaptiveText.forEach(el => el.classList.add('adaptive-text'));
+
+  function updateAdaptiveText(now) {
+    if (now - lastTextCheck < 240) return;
+    lastTextCheck = now;
+    adaptiveText.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      const x = Math.max(0, Math.min(width - 1, rect.left + rect.width * 0.5));
+      const y = Math.max(0, Math.min(height - 1, rect.top + rect.height * 0.5));
+      if (!rect.width || !rect.height || rect.bottom < 0 || rect.top > height) return;
+      try {
+        const pixel = ctx.getImageData(Math.round(x * dpr), Math.round(y * dpr), 1, 1).data;
+        const luminance = (pixel[0] * 0.2126 + pixel[1] * 0.7152 + pixel[2] * 0.0722);
+        const lightBackground = luminance > 158;
+        el.style.color = lightBackground ? '#075b9a' : '#f0faff';
+        el.style.setProperty('--adaptive-stroke', lightBackground
+          ? 'rgba(255,255,255,.92)'
+          : 'rgba(39,184,225,.88)');
+        el.style.setProperty('--adaptive-glow', lightBackground
+          ? 'rgba(255,255,255,.58)'
+          : 'rgba(0,12,30,.62)');
+      } catch (_) {}
+    });
+  }
+
+  let mouseX = 0;
+  let mouseY = 0;
+  let targetMouseX = 0;
+  let targetMouseY = 0;
+
+  // Состояние довольного персонажа
+  const mascot = {
+    x: 0,
+    y: 0,
+    radius: 58,
+    happyTimer: 0,      // Таймер радости после тычка
+    pokeScale: 1,       // Пружинистый подпрыг при клике
+    pokeVel: 0,
+    happyCombo: 0,      // Серия кликов (чем больше, тем веселее!)
+    hovered: false,
+    happyEffects: []    // Сердечки и радостные пузырьки
+  };
+
+  // Генератор веселого-милого подводного звука через Web Audio API
+  let audioCtx = null;
+  function playHappySound(combo) {
+    try {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+      const variation = Math.min(combo - 1, 4) * 12;
+      const notes = [
+        { freq: 523.25 + variation, start: 0, duration: 0.24, volume: 0.105 },
+        { freq: 659.25 + variation, start: 0.085, duration: 0.30, volume: 0.075 }
+      ];
+
+      notes.forEach(note => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const filter = audioCtx.createBiquadFilter();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(note.freq, now + note.start);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1800, now + note.start);
+
+        gain.gain.setValueAtTime(0.0001, now + note.start);
+        gain.gain.linearRampToValueAtTime(note.volume, now + note.start + 0.018);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + note.start + note.duration);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + note.start);
+        osc.stop(now + note.start + note.duration + 0.02);
+      });
+    } catch (e) {
+      // Игнорируем ограничения браузера
+    }
+  }
+
+  window.addEventListener('mousemove', (e) => {
+    targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+    targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+
+    const dx = e.clientX - mascot.x;
+    const dy = e.clientY - mascot.y;
+    mascot.hovered = Math.hypot(dx, dy) <= mascot.radius * 1.15;
+    document.body.style.cursor = mascot.hovered ? 'pointer' : 'default';
+  }, { passive: true });
+
+  window.addEventListener('pointerdown', (e) => {
+    const dx = e.clientX - mascot.x;
+    const dy = e.clientY - mascot.y;
+    if (Math.hypot(dx, dy) <= mascot.radius * 1.2) {
+      // Не даём мобильному браузеру запускать выделение текста/страницы при нажатии на маскота.
+      e.preventDefault();
+      mascot.happyCombo = mascot.happyTimer > 0 ? mascot.happyCombo + 1 : 1;
+      mascot.happyTimer = 2.5;
+      mascot.pokeScale = 1.22; // Радостно подпрыгивает и вытягивается
+      mascot.pokeVel = -0.18;
+
+      playHappySound(mascot.happyCombo);
+
+      // Выпускаем сердечки и пузырьки радости
+      for (let i = 0; i < 8; i++) {
+        const isHeart = i < 4;
+        mascot.happyEffects.push({
+          isHeart,
+          x: mascot.x + (Math.random() - 0.5) * 46,
+          y: mascot.y - 24 + (Math.random() - 0.5) * 16,
+          vx: (Math.random() - 0.5) * 2.2,
+          vy: -1.4 - Math.random() * 2.0,
+          r: isHeart ? (7 + Math.random() * 5) : (3 + Math.random() * 5),
+          life: 1.0,
+          rot: (Math.random() - 0.5) * 0.5
+        });
+      }
+    }
+  });
+
+  window.addEventListener('contextmenu', (e) => {
+    const dx = e.clientX - mascot.x;
+    const dy = e.clientY - mascot.y;
+    if (Math.hypot(dx, dy) <= mascot.radius * 1.2) e.preventDefault();
+  });
+
+  const bubbles = [];
+  const sparkles = [];
+  const fishes = [];
+  const rays = [];
+  const sandDetails = [];
+
+  function seededRandom(seed) {
+    const x = Math.sin(seed * 91.3458) * 47453.5453;
+    return x - Math.floor(x);
+  }
+
+  function resize() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.25 : 1.6);
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    initElements();
+  }
+
+  function initElements() {
+    bubbles.length = 0;
+    sparkles.length = 0;
+    fishes.length = 0;
+    rays.length = 0;
+    sandDetails.length = 0;
+
+    const bubbleCount = Math.max(12, Math.floor((width * height) / (width < 700 ? 85000 : 60000)));
+    for (let i = 0; i < bubbleCount; i++) {
+      bubbles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 3 + Math.pow(Math.random(), 2.2) * 14,
+        speed: 0.22 + Math.random() * 0.45,
+        wobble: 0.3 + Math.random() * 0.7,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+
+    const sparkleCount = Math.max(14, Math.floor((width * height) / (width < 700 ? 70000 : 52000)));
+    for (let i = 0; i < sparkleCount; i++) {
+      sparkles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 1.2 + Math.random() * 2.2,
+        vy: 0.08 + Math.random() * 0.18,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+
+    for (let i = 0; i < (width < 700 ? 7 : 12); i++) {
+      fishes.push({
+        x: Math.random() * width,
+        y: height * (0.34 + Math.random() * 0.34),
+        size: 9 + Math.random() * 5,
+        // Рыбки спокойно плывут только вправо, без покачивания и анимации плавников.
+        speed: 0.22 + Math.random() * 0.18
+      });
+    }
+
+    for (let i = 0; i < 76; i++) {
+      sandDetails.push({
+        x: Math.random() * width,
+        y: height * (0.865 + Math.random() * 0.13),
+        r: 0.5 + Math.random() * 1.8,
+        a: 0.12 + Math.random() * 0.2
+      });
+    }
+
+    for (let i = 0; i < 9; i++) {
+      rays.push({
+        angle: -0.45 + (i / 8) * 0.9,
+        width: 0.04 + seededRandom(i + 3) * 0.05,
+        speed: 0.22 + seededRandom(i + 11) * 0.25,
+        phase: seededRandom(i + 19) * Math.PI * 2,
+        alpha: 0.06 + seededRandom(i + 27) * 0.09
+      });
+    }
+  }
+
+  function drawSurface(t) {
+    const surfH = height * 0.24;
+
+    const sunGrad = ctx.createRadialGradient(width * 0.5, -height * 0.05, 10, width * 0.5, height * 0.04, width * 0.62);
+    sunGrad.addColorStop(0, '#e6ffff');
+    sunGrad.addColorStop(0.32, '#5ce1ff');
+    sunGrad.addColorStop(1, 'rgba(14, 110, 184, 0)');
+    ctx.fillStyle = sunGrad;
+    ctx.fillRect(0, 0, width, surfH * 1.4);
+
+    const rows = 7;
+    for (let r = 0; r < rows; r++) {
+      const p = r / rows;
+      const yBase = Math.pow(p, 1.35) * surfH;
+      const cellW = 42 + p * 54;
+      const cellH = 8 + p * 14;
+      const cols = Math.ceil(width / cellW) + 3;
+      const alpha = (1 - p * 0.85) * 0.52;
+
+      for (let col = -1; col < cols; col++) {
+        const offset = (r % 2) * (cellW * 0.5);
+        const wx = Math.sin(t * 0.9 + r * 0.8 + col * 0.6) * (8 * (1 - p * 0.5));
+        const wy = Math.cos(t * 1.1 + col * 0.7) * 2.5;
+        const cx = col * cellW + offset + wx;
+        const cy = yBase + wy;
+
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, cellW * 0.43, cellH * 0.46, 0, 0, Math.PI * 2);
+        ctx.fillStyle = r < 2 ? `rgba(230, 255, 255, ${alpha})` : `rgba(105, 224, 255, ${alpha * 0.8})`;
+        ctx.fill();
+      }
+    }
+  }
+
+  function drawRays(t) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    const ox = width * 0.5 + mouseX * 12;
+    const oy = -height * 0.08;
+    const len = Math.hypot(width, height) * 1.15;
+
+    rays.forEach(ray => {
+      const sway = Math.sin(t * ray.speed + ray.phase) * 0.03;
+      const a1 = ray.angle + sway - ray.width * 0.5;
+      const a2 = ray.angle + sway + ray.width * 0.5;
+      const pulse = ray.alpha * (0.8 + 0.2 * Math.sin(t * 0.7 + ray.phase));
+
+      const grad = ctx.createLinearGradient(ox, 0, ox + Math.sin(ray.angle) * len * 0.5, height * 0.85);
+      grad.addColorStop(0, `rgba(180, 248, 255, ${pulse * 1.35})`);
+      grad.addColorStop(0.6, `rgba(140, 232, 255, ${pulse * 0.55})`);
+      grad.addColorStop(1, 'rgba(140, 232, 255, 0)');
+
+      ctx.beginPath();
+      ctx.moveTo(ox, oy);
+      ctx.lineTo(ox + Math.sin(a1) * len, oy + Math.cos(a1) * len);
+      ctx.lineTo(ox + Math.sin(a2) * len, oy + Math.cos(a2) * len);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+    });
+    ctx.restore();
+  }
+
+  function drawBubble(b) {
+    ctx.save();
+    ctx.translate(b.x, b.y);
+
+    const grad = ctx.createRadialGradient(-b.r * 0.25, -b.r * 0.25, b.r * 0.1, 0, 0, b.r);
+    grad.addColorStop(0, 'rgba(255, 255, 255, 0.03)');
+    grad.addColorStop(0.7, 'rgba(95, 215, 255, 0.12)');
+    grad.addColorStop(0.92, 'rgba(175, 242, 255, 0.42)');
+    grad.addColorStop(1, 'rgba(215, 252, 255, 0.78)');
+
+    ctx.beginPath();
+    ctx.arc(0, 0, b.r, 0, Math.PI * 2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    ctx.lineWidth = Math.max(0.9, b.r * 0.06);
+    ctx.strokeStyle = 'rgba(210, 250, 255, 0.72)';
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(0, 0, b.r * 0.76, 0.24 * Math.PI, 0.76 * Math.PI);
+    ctx.strokeStyle = 'rgba(195, 248, 255, 0.5)';
+    ctx.lineWidth = Math.max(1, b.r * 0.1);
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    ctx.save();
+    ctx.translate(-b.r * 0.35, -b.r * 0.35);
+    ctx.rotate(-Math.PI / 4);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, b.r * 0.26, b.r * 0.13, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+    ctx.fill();
+    ctx.restore();
+
+    ctx.restore();
+  }
+
+  function drawHeart(x, y, size, rot) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.beginPath();
+    const topCurveHeight = size * 0.3;
+    ctx.moveTo(0, topCurveHeight);
+    ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+    ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.2, 0, size);
+    ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.2, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+    ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+    ctx.closePath();
+    ctx.fillStyle = '#ff85b8';
+    ctx.fill();
+    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = '#ffd6e7';
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawCoral(x, y, size, color, phase, variant = 0) {
+    // Разные природные формы коралловых колоний: ветвистые, мозговики,
+    // тарелочные, веерные и округлые. Без одинаковых повторяющихся «палочек».
+    ctx.save();
+    ctx.translate(x, y);
+    const dark = {
+      '#d77b72': '#914d49', '#d9a16e': '#916746', '#e38fa7': '#99546d',
+      '#63a99b': '#326f67', '#7db7b2': '#426f6d', '#d6a8ce': '#875d86',
+      '#c9b56e': '#827342'
+    }[color] || '#315b58';
+    const sway = Math.sin(phase * 0.55) * 0.025;
+
+    if (variant % 5 === 0) {
+      // Ветвистый staghorn — несколько толстых, разветвлённых отростков.
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      const limbs = [-0.48, -0.22, 0.08, 0.38, 0.62];
+      limbs.forEach((a, i) => {
+        ctx.save(); ctx.rotate(a + sway);
+        const h = size * (0.72 + (i % 3) * 0.12);
+        ctx.strokeStyle = dark; ctx.lineWidth = size * 0.19;
+        ctx.beginPath(); ctx.moveTo(0, 2); ctx.quadraticCurveTo(size * 0.12, -h * 0.42, size * 0.04, -h); ctx.stroke();
+        ctx.strokeStyle = color; ctx.lineWidth = size * 0.12;
+        ctx.beginPath(); ctx.moveTo(0, 1); ctx.quadraticCurveTo(size * 0.12, -h * 0.42, size * 0.04, -h); ctx.stroke();
+        // Боковые ответвления
+        if (i !== 2) {
+          ctx.strokeStyle = color; ctx.lineWidth = size * 0.085;
+          ctx.beginPath(); ctx.moveTo(size * 0.07, -h * 0.53); ctx.quadraticCurveTo(size * 0.28, -h * 0.7, size * 0.34, -h * 0.88); ctx.stroke();
+        }
+        ctx.restore();
+      });
+    } else if (variant % 5 === 1) {
+      // Мозговой коралл — округлый массив с естественными извилистыми бороздами.
+      ctx.beginPath(); ctx.ellipse(0, -size * 0.22, size * 0.72, size * 0.48, 0, Math.PI, 0);
+      ctx.lineTo(size * 0.66, 0); ctx.quadraticCurveTo(0, size * 0.13, -size * 0.66, 0); ctx.closePath();
+      ctx.fillStyle = dark; ctx.fill();
+      ctx.beginPath(); ctx.ellipse(0, -size * 0.25, size * 0.64, size * 0.4, 0, Math.PI, 0);
+      ctx.lineTo(size * 0.58, -size * 0.02); ctx.quadraticCurveTo(0, size * 0.09, -size * 0.58, -size * 0.02); ctx.closePath();
+      ctx.fillStyle = color; ctx.fill();
+      ctx.strokeStyle = 'rgba(255,235,215,.48)'; ctx.lineWidth = Math.max(1, size * 0.045);
+      for (let j = -2; j <= 2; j++) {
+        ctx.beginPath(); ctx.moveTo(j * size * 0.18, -size * 0.52);
+        ctx.bezierCurveTo(j * size * 0.32, -size * 0.36, -j * size * 0.2, -size * 0.2, j * size * 0.22, -size * 0.04); ctx.stroke();
+      }
+    } else if (variant % 5 === 2) {
+      // Тарелочный коралл — несколько широких горизонтальных полок.
+      for (let j = 0; j < 3; j++) {
+        const yy = -size * (0.18 + j * 0.28), w = size * (0.76 - j * 0.13);
+        ctx.beginPath(); ctx.ellipse(0, yy, w, size * 0.14, (j - 1) * 0.08, Math.PI, Math.PI * 2); ctx.lineTo(w, yy + size * 0.08); ctx.ellipse(0, yy + size * 0.08, w, size * 0.14, (j - 1) * 0.08, 0, Math.PI); ctx.closePath();
+        ctx.fillStyle = dark; ctx.fill();
+        ctx.beginPath(); ctx.ellipse(0, yy, w * 0.94, size * 0.105, (j - 1) * 0.08, Math.PI, Math.PI * 2); ctx.fillStyle = color; ctx.fill();
+      }
+      ctx.fillStyle = dark; ctx.fillRect(-size * 0.09, -size * 0.2, size * 0.18, size * 0.3);
+    } else if (variant % 5 === 3) {
+      // Веерный горгонарий — ажурная плоская сеть ветвей.
+      ctx.save(); ctx.scale(0.82, 1);
+      ctx.strokeStyle = dark; ctx.lineWidth = size * 0.105; ctx.lineCap = 'round';
+      for (let j = -3; j <= 3; j++) {
+        const xx = j * size * 0.18;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(xx * 0.55, -size * 0.55, xx, -size * (0.95 - Math.abs(j) * 0.055)); ctx.stroke();
+      }
+      ctx.strokeStyle = color; ctx.lineWidth = size * 0.055;
+      for (let j = -2; j <= 2; j++) {
+        const xx = j * size * 0.18;
+        ctx.beginPath(); ctx.moveTo(xx * 0.5, -size * 0.35); ctx.lineTo(xx + size * 0.13, -size * 0.66); ctx.stroke();
+      }
+      ctx.restore();
+    } else {
+      // Массивная округлая колония с небольшими кораллитами.
+      ctx.beginPath(); ctx.moveTo(-size * 0.68, 0);
+      ctx.bezierCurveTo(-size * 0.85, -size * 0.48, -size * 0.42, -size * 0.83, -size * 0.12, -size * 0.65);
+      ctx.bezierCurveTo(size * 0.22, -size * 0.94, size * 0.8, -size * 0.5, size * 0.68, 0);
+      ctx.quadraticCurveTo(0, size * 0.13, -size * 0.68, 0); ctx.closePath();
+      ctx.fillStyle = dark; ctx.fill();
+      ctx.beginPath(); ctx.ellipse(0, -size * 0.32, size * 0.59, size * 0.36, 0, Math.PI, 0); ctx.fillStyle = color; ctx.fill();
+      ctx.fillStyle = 'rgba(255,232,205,.42)';
+      for (let j = 0; j < 7; j++) {
+        const a = j * 2.4, rr = size * (0.13 + (j % 3) * 0.12);
+        ctx.beginPath(); ctx.arc(Math.cos(a) * rr, -size * 0.3 + Math.sin(a) * rr * 0.45, size * 0.045, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawCrystals(x, y, size) {
+    ctx.save();
+    ctx.translate(x, y);
+    const shards = [
+      { angle: -0.32, h: size * 0.78, w: size * 0.22 },
+      { angle: 0.06, h: size * 1.1, w: size * 0.28 },
+      { angle: 0.38, h: size * 0.68, w: size * 0.2 }
+    ];
+    shards.forEach(s => {
+      ctx.save();
+      ctx.rotate(s.angle);
+      ctx.beginPath();
+      ctx.moveTo(-s.w / 2, 0);
+      ctx.lineTo(-s.w / 2, -s.h * 0.72);
+      ctx.lineTo(0, -s.h);
+      ctx.lineTo(s.w / 2, -s.h * 0.72);
+      ctx.lineTo(s.w / 2, 0);
+      ctx.closePath();
+
+      const g = ctx.createLinearGradient(0, 0, 0, -s.h);
+      g.addColorStop(0, 'rgba(35, 105, 185, 0.8)');
+      g.addColorStop(0.65, '#9ce4ff');
+      g.addColorStop(1, '#ffffff');
+      ctx.fillStyle = g;
+      ctx.fill();
+      ctx.restore();
+    });
+    ctx.restore();
+  }
+
+  // Довольный пушистый красный зверек, которому очень нравится внимание!
+  function drawRedFluffyMascot(cx, cy, t) {
+    const isHappy = mascot.happyTimer > 0 || mascot.hovered;
+
+    // Пружинистый подпрыг при клике
+    mascot.pokeVel += (1 - mascot.pokeScale) * 0.20;
+    mascot.pokeVel *= 0.75;
+    mascot.pokeScale += mascot.pokeVel;
+
+    // Радостное покачивание из стороны в сторону и легкий прыжок
+    const hopY = mascot.happyTimer > 0 ? -Math.abs(Math.sin(t * 14)) * 11 : Math.sin(t * 2.2) * 2;
+    const swayAngle = mascot.happyTimer > 0 ? Math.sin(t * 14) * 0.10 : Math.sin(t * 2.0) * 0.03;
+
+    mascot.x = cx;
+    mascot.y = cy - 10 + hopY;
+
+    ctx.save();
+    ctx.translate(cx, cy + hopY);
+    ctx.rotate(swayAngle);
+
+    const sx = 2 - mascot.pokeScale;
+    const sy = mascot.pokeScale;
+    ctx.scale(sx, sy);
+
+    // Тень на дне
+    ctx.beginPath();
+    ctx.ellipse(0, 32 - hopY * 0.4, 46, 11, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(2, 12, 34, 0.55)';
+    ctx.fill();
+
+    // Розовая морская звездочка рядом
+    ctx.save();
+    ctx.translate(64, 24 - hopY * 0.3);
+    ctx.rotate(0.25 + (mascot.happyTimer > 0 ? Math.sin(t * 12) * 0.15 : 0));
+    ctx.beginPath();
+    for (let i = 0; i < 5; i++) {
+      const a1 = (i * 2 * Math.PI) / 5 - Math.PI / 2;
+      const a2 = a1 + Math.PI / 5;
+      const rOut = 15;
+      const rIn = 7;
+      if (i === 0) ctx.moveTo(Math.cos(a1) * rOut, Math.sin(a1) * rOut);
+      else ctx.lineTo(Math.cos(a1) * rOut, Math.sin(a1) * rOut);
+      ctx.lineTo(Math.cos(a2) * rIn, Math.sin(a2) * rIn);
+    }
+    ctx.closePath();
+    ctx.fillStyle = '#ff85c0';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#ffd6e7';
+    ctx.stroke();
+    ctx.restore();
+
+    // Лапки-ступни
+    ctx.fillStyle = '#993b3b';
+    ctx.strokeStyle = '#631d1d';
+    ctx.lineWidth = 2;
+
+    ctx.beginPath();
+    ctx.ellipse(-18, 28, 15, 9, -0.15, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.ellipse(18, 28, 15, 9, 0.15, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Большие уши — радостно подрагивают
+    const earWiggle = mascot.happyTimer > 0 ? Math.sin(t * 18) * 0.14 : Math.sin(t * 2.5) * 0.05;
+    const earMainColor = '#ff3b3b';
+    const earInnerColor = '#ff9999';
+    const outlineColor = '#b80000';
+
+    // Левое ухо
+    ctx.save();
+    ctx.translate(-14, -36);
+    ctx.rotate(-0.22 - earWiggle);
+    ctx.beginPath();
+    ctx.moveTo(0, 8);
+    ctx.bezierCurveTo(-18, -28, -46, -24, -44, 14);
+    ctx.bezierCurveTo(-30, -2, -12, 2, 0, 14);
+    ctx.closePath();
+    ctx.fillStyle = earMainColor;
+    ctx.fill();
+    ctx.lineWidth = 2.4;
+    ctx.strokeStyle = outlineColor;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(-4, 6);
+    ctx.bezierCurveTo(-18, -20, -38, -16, -38, 6);
+    ctx.bezierCurveTo(-26, -3, -13, 0, -4, 9);
+    ctx.closePath();
+    ctx.fillStyle = earInnerColor;
+    ctx.fill();
+    ctx.restore();
+
+    // Правое ухо
+    ctx.save();
+    ctx.translate(14, -36);
+    ctx.rotate(0.22 + earWiggle);
+    ctx.beginPath();
+    ctx.moveTo(0, 8);
+    ctx.bezierCurveTo(18, -28, 46, -24, 44, 14);
+    ctx.bezierCurveTo(30, -2, 12, 2, 0, 14);
+    ctx.closePath();
+    ctx.fillStyle = earMainColor;
+    ctx.fill();
+    ctx.lineWidth = 2.4;
+    ctx.strokeStyle = outlineColor;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(4, 6);
+    ctx.bezierCurveTo(18, -20, 38, -16, 38, 6);
+    ctx.bezierCurveTo(26, -3, 13, 0, 4, 9);
+    ctx.closePath();
+    ctx.fillStyle = earInnerColor;
+    ctx.fill();
+    ctx.restore();
+
+    // Пушистое круглое тельце
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(-8, -40);
+    ctx.quadraticCurveTo(-2, -52, 4, -43);
+    ctx.quadraticCurveTo(10, -49, 13, -39);
+    ctx.quadraticCurveTo(32, -35, 38, -16);
+    ctx.lineTo(46, -12);
+    ctx.lineTo(39, -4);
+    ctx.lineTo(47, 5);
+    ctx.lineTo(37, 13);
+    ctx.lineTo(42, 21);
+    ctx.quadraticCurveTo(20, 31, 0, 31);
+    ctx.quadraticCurveTo(-20, 31, -42, 21);
+    ctx.lineTo(-37, 13);
+    ctx.lineTo(-47, 5);
+    ctx.lineTo(-39, -4);
+    ctx.lineTo(-46, -12);
+    ctx.lineTo(-38, -16);
+    ctx.quadraticCurveTo(-32, -35, -8, -40);
+    ctx.closePath();
+
+    const bodyGrad = ctx.createRadialGradient(-10, -18, 6, 0, 0, 48);
+    bodyGrad.addColorStop(0, '#ff7878');
+    bodyGrad.addColorStop(0.6, '#f52a2a');
+    bodyGrad.addColorStop(1, '#b80d0d');
+    ctx.fillStyle = bodyGrad;
+    ctx.fill();
+    ctx.lineWidth = 2.4;
+    ctx.strokeStyle = outlineColor;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.ellipse(0, 19, 24, 10, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 175, 175, 0.38)';
+    ctx.fill();
+    ctx.restore();
+
+    // --- ДОВОЛЬНОЕ / СЧАСТЛИВОЕ ВЫРАЖЕНИЕ ---
+    // Румянец на щечках
+    ctx.fillStyle = isHappy ? 'rgba(255, 165, 200, 0.72)' : 'rgba(255, 150, 175, 0.35)';
+    ctx.beginPath();
+    ctx.ellipse(-24, 2, 6.5, 4, 0, 0, Math.PI * 2);
+    ctx.ellipse(24, 2, 6.5, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (mascot.happyTimer > 0) {
+      // При поглаживании оба глаза закрываются одинаковыми дугами «^ ^».
+      ctx.strokeStyle = '#0f0505';
+      ctx.lineWidth = 3.8;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      ctx.beginPath();
+      ctx.moveTo(-23, -5);
+      ctx.quadraticCurveTo(-15, -16, -7, -5);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(8, -5);
+      ctx.quadraticCurveTo(16, -16, 24, -5);
+      ctx.stroke();
+    } else {
+      // В обычном состоянии оба глаза круглые; только круглые блики, без белых углов.
+      ctx.fillStyle = '#0f0505';
+      ctx.beginPath();
+      ctx.ellipse(-15, -6, 8.5, 10.5, 0, 0, Math.PI * 2);
+      ctx.ellipse(16, -6, 8.5, 10.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Каждый блик рисуется отдельным контуром: Canvas не соединяет их
+      // прямыми линиями, поэтому белые треугольники между глазами не появляются.
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(-18, -10, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(-13, -5, 1.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(13, -10, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(18, -5, 1.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Неизменная улыбка
+    ctx.beginPath();
+    ctx.moveTo(-12, 8);
+    ctx.lineTo(-9, 14);
+    ctx.lineTo(0, 9);
+    ctx.lineTo(9, 14);
+    ctx.lineTo(12, 9);
+    ctx.strokeStyle = '#0f0505';
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+
+    // В обычном состоянии лапки зеркально симметричны.
+    const armWave = mascot.happyTimer > 0 ? 0 : Math.sin(t * 2.5) * 0.08;
+
+    function drawPaw(x, y, angle, mirrored, fill) {
+      ctx.save();
+      ctx.translate(x, y);
+      if (mirrored) ctx.scale(-1, 1);
+      ctx.rotate(angle);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 8, 12, 0.3, 0, Math.PI * 2);
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = outlineColor;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Левая лапка — зеркальное отражение правой в исходной позе.
+    drawPaw(-31, 0, -0.3 + armWave, true, '#e02424');
+
+    // При поглаживании правая лапка поднимается к щеке.
+    const petProgress = mascot.happyTimer > 0
+      ? Math.max(0, Math.min(1, (2.5 - mascot.happyTimer) / 0.28))
+      : 0;
+    const petEase = petProgress * petProgress * (3 - 2 * petProgress);
+    const pawX = 31 + (24 - 31) * petEase;
+    const pawY = 0 + (5 - 0) * petEase;
+    const pawAngle = -0.3 + (-0.85 + 0.3) * petEase;
+    drawPaw(pawX, pawY, pawAngle + armWave, false, '#e02424');
+
+    // Закрываем общий transform маскота
+    ctx.restore();
+
+    // Сердечки и пузырьки радости
+    for (let i = mascot.happyEffects.length - 1; i >= 0; i--) {
+      const fx = mascot.happyEffects[i];
+      fx.x += fx.vx + Math.sin(t * 6 + i) * 0.35;
+      fx.y += fx.vy;
+      fx.life -= 0.02 * frameStep;
+      if (fx.life <= 0) {
+        mascot.happyEffects.splice(i, 1);
+      } else {
+        ctx.save();
+        ctx.globalAlpha = fx.life;
+        if (fx.isHeart) {
+          drawHeart(fx.x, fx.y, fx.r, fx.rot);
+        } else {
+          drawBubble(fx);
+        }
+        ctx.restore();
+      }
+    }
+  }
+
+  function drawSeabed(t) {
+    const baseH = height * 0.86;
+    const parallaxX = mouseX * 16;
+
+    // Светлый песок с холодной синей тенью от толщи воды.
+    const sandGrad = ctx.createLinearGradient(0, baseH - 12, 0, height);
+    sandGrad.addColorStop(0, '#526f79');
+    sandGrad.addColorStop(0.22, '#8a9b91');
+    sandGrad.addColorStop(0.68, '#a9a58b');
+    sandGrad.addColorStop(1, '#596d70');
+    ctx.fillStyle = sandGrad;
+    ctx.fillRect(0, baseH, width, height - baseH);
+
+    // Мягкие ряби на песке.
+    ctx.save();
+    ctx.globalAlpha = 0.2;
+    for (let i = 0; i < 5; i++) {
+      const y = baseH + 10 + i * ((height - baseH) / 5);
+      ctx.beginPath();
+      for (let x = -40; x <= width + 40; x += 28) {
+        const dy = Math.sin(x * 0.014 + t * 0.55 + i * 0.8) * (2.2 + i * 0.45);
+        if (x === -40) ctx.moveTo(x + parallaxX * 0.35, y + dy);
+        else ctx.lineTo(x + parallaxX * 0.35, y + dy);
+      }
+      ctx.strokeStyle = i % 2 ? '#d9d4b6' : '#d1f1e8';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Камешки и ракушечные вкрапления на дне.
+    sandDetails.forEach((d, i) => {
+      ctx.beginPath();
+      ctx.ellipse(d.x + parallaxX * 0.18, d.y, d.r * 1.5, d.r * 0.72, (i % 5) * 0.18, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(226, 225, 194, ${d.a})`;
+      ctx.fill();
+    });
+
+    drawReef(0, height, Math.min(width * 0.37, 440), height * 0.25, -1, t);
+    drawReef(width, height, Math.min(width * 0.39, 480), height * 0.28, 1, t);
+
+    // Невысокие пучки морской травы: отдельные широкие заострённые листья.
+    const grassTufts = [0.10, 0.27, 0.43, 0.79, 0.91];
+    grassTufts.forEach((at, i) => {
+      const x = width * at + parallaxX * 0.3;
+      const y = height * (0.955 + (i % 2) * 0.012);
+      ctx.save();
+      ctx.translate(x, y);
+      for (let blade = 0; blade < 4; blade++) {
+        const lean = (blade - 1.5) * 8;
+        const sway = Math.sin(t * 0.8 + i * 1.7 + blade * 0.9) * (5 + blade);
+        const h = 22 + ((i + blade) % 3) * 8;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(lean + sway * 0.35, -h * 0.52, lean + sway, -h);
+        ctx.quadraticCurveTo(lean + sway * 0.55 + 3, -h * 0.58, 2, 0);
+        ctx.closePath();
+        ctx.fillStyle = ['#397d70', '#4e9d76', '#5a9b69', '#367b68'][blade];
+        ctx.globalAlpha = 0.92;
+        ctx.fill();
+      }
+      ctx.restore();
+    });
+
+    // Длинные ленточные водоросли, растущие из расщелин у основания рифов.
+    const kelpBeds = [
+      { x: width * 0.075, y: height * 0.94, h: height * 0.30, phase: 0.2 },
+      { x: width * 0.22, y: height * 0.96, h: height * 0.23, phase: 1.8 },
+      { x: width * 0.73, y: height * 0.96, h: height * 0.25, phase: 2.7 },
+      { x: width * 0.91, y: height * 0.94, h: height * 0.32, phase: 4.1 }
+    ];
+    kelpBeds.forEach((bed, i) => {
+      ctx.save();
+      ctx.translate(bed.x + parallaxX * 0.38, bed.y);
+      for (let blade = 0; blade < 3; blade++) {
+        const h = bed.h * (0.72 + blade * 0.14);
+        const sway = Math.sin(t * 0.62 + bed.phase + blade * 0.8) * (15 + blade * 5);
+        const lean = (blade - 1) * 9;
+        const w = 5 + blade * 1.2;
+        ctx.beginPath();
+        ctx.moveTo(-w * 0.45, 0);
+        ctx.bezierCurveTo(lean - sway * 0.25 - w, -h * 0.28, lean + sway * 0.75 - w, -h * 0.72, lean + sway, -h);
+        ctx.bezierCurveTo(lean + sway * 0.35 + w * 1.5, -h * 0.68, lean - sway * 0.25 + w, -h * 0.28, w * 0.45, 0);
+        ctx.closePath();
+        ctx.fillStyle = ['#286c60', '#39856a', '#55976c'][blade];
+        ctx.globalAlpha = 0.94;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(155, 207, 142, .35)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+      ctx.restore();
+    });
+
+    const mascotX = width * 0.64 + parallaxX * 0.8;
+    const mascotY = baseH + (height - baseH) * 0.32;
+    drawRedFluffyMascot(mascotX, mascotY, t);
+  }
+
+  function drawReef(edgeX, bottomY, spanW, spanH, dir, t) {
+    ctx.save();
+    const peakY = bottomY - spanH;
+    const endX = edgeX - dir * spanW;
+
+    // Неровный силуэт скального рифа.
+    ctx.beginPath();
+    ctx.moveTo(edgeX, bottomY);
+    ctx.lineTo(edgeX, peakY + spanH * 0.12);
+    ctx.bezierCurveTo(
+      edgeX - dir * spanW * 0.12, peakY - spanH * 0.06,
+      edgeX - dir * spanW * 0.28, peakY + spanH * 0.18,
+      edgeX - dir * spanW * 0.4, peakY + spanH * 0.32
+    );
+    ctx.bezierCurveTo(
+      edgeX - dir * spanW * 0.62, peakY + spanH * 0.42,
+      edgeX - dir * spanW * 0.72, peakY + spanH * 0.78,
+      endX, bottomY
+    );
+    ctx.closePath();
+    const grad = ctx.createLinearGradient(0, peakY, 0, bottomY);
+    grad.addColorStop(0, '#456b70');
+    grad.addColorStop(0.38, '#234b59');
+    grad.addColorStop(1, '#102d3b');
+    ctx.fillStyle = grad;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(143, 210, 194, .28)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Каменные выступы и тёмные расщелины.
+    for (let i = 0; i < 5; i++) {
+      const p = (i + 1) / 6;
+      const rx = edgeX - dir * spanW * (0.12 + p * 0.72);
+      const ry = peakY + spanH * (0.28 + p * 0.58);
+      ctx.beginPath();
+      ctx.ellipse(rx, ry, spanW * (0.035 + (i % 2) * 0.012), spanH * 0.035, dir * 0.18, 0, Math.PI * 2);
+      ctx.fillStyle = i % 2 ? 'rgba(8, 34, 45, .34)' : 'rgba(150, 185, 157, .14)';
+      ctx.fill();
+    }
+
+    // Кораллы растут не только по верхнему краю: распределяем колонии
+    // по всей видимой поверхности камня, на разных высотах и под разными углами.
+    const colonies = [
+      { p: 0.14, q: 0.20, size: 22, variant: 0 },
+      { p: 0.34, q: 0.53, size: 21, variant: 3 },
+      { p: 0.53, q: 0.24, size: 24, variant: 1 },
+      { p: 0.70, q: 0.64, size: 21, variant: 2 },
+      { p: 0.86, q: 0.38, size: 20, variant: 4 },
+      { p: 0.25, q: 0.82, size: 19, variant: 4 },
+      { p: 0.62, q: 0.88, size: 18, variant: 0 }
+    ];
+    const colors = ['#d77b72', '#d9a16e', '#e38fa7', '#63a99b', '#7db7b2', '#d6a8ce', '#c9b56e'];
+    colonies.forEach((colony, i) => {
+      const p = colony.p;
+      // Верхняя линия скалы повторяет кривую её силуэта.
+      let topFactor;
+      if (p < 0.4) topFactor = 0.12 + 0.20 * (p / 0.4);
+      else if (p < 0.72) topFactor = 0.32 + 0.46 * ((p - 0.4) / 0.32);
+      else topFactor = 0.78 + 0.22 * ((p - 0.72) / 0.28);
+      const topY = peakY + spanH * topFactor;
+      const dx = edgeX - dir * (spanW * p);
+      const dy = topY + (bottomY - topY) * colony.q;
+      const colorIndex = (i * 3 + (dir > 0 ? 2 : 0)) % colors.length;
+      // На верхней площадке кораллы растут вверх, на боковой поверхности
+      // наклоняются наружу от камня; противоположные рифы зеркальны.
+      const tilt = -dir * (0.08 + colony.q * 0.58 + ((i % 3) - 1) * 0.10);
+      ctx.save();
+      ctx.translate(dx, dy);
+      ctx.rotate(tilt);
+      drawCoral(0, 0, colony.size, colors[colorIndex], t + i * 0.7, colony.variant);
+      ctx.restore();
+    });
+    ctx.restore();
+  }
+
+  function drawFish(f) {
+    ctx.save();
+    ctx.translate(f.x, f.y);
+    const s = f.size;
+
+    // Простая полностью белая силуэтная рыбка без деталей и движения плавников.
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.moveTo(-s * 0.58, 0);
+    ctx.lineTo(-s * 1.28, -s * 0.48);
+    ctx.lineTo(-s * 1.18, 0);
+    ctx.lineTo(-s * 1.28, s * 0.48);
+    ctx.lineTo(-s * 0.58, 0);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.ellipse(0, 0, s, s * 0.48, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function render(timestamp) {
+    if (document.hidden) return;
+    const delta = lastFrame ? Math.max(0, timestamp - lastFrame) : 16.67;
+    lastFrame = timestamp;
+    frameStep = delta / 16.67;
+    time += delta / 1000;
+    if (mascot.happyTimer > 0) {
+      mascot.happyTimer = Math.max(0, mascot.happyTimer - delta / 1000);
+    }
+
+    const smoothing = 1 - Math.pow(0.96, frameStep);
+    mouseX += (targetMouseX - mouseX) * smoothing;
+    mouseY += (targetMouseY - mouseY) * smoothing;
+
+    ctx.clearRect(0, 0, width, height);
+
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
+    bgGrad.addColorStop(0, '#5ad8fa');
+    bgGrad.addColorStop(0.26, '#0d6ab3');
+    bgGrad.addColorStop(0.76, '#031b45');
+    bgGrad.addColorStop(1, '#020f26');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, width, height);
+
+    drawSurface(time);
+    drawRays(time);
+
+    fishes.forEach(f => {
+      f.x += f.speed * frameStep;
+      if (f.speed > 0 && f.x > width + 25) f.x = -25;
+      if (f.speed < 0 && f.x < -25) f.x = width + 25;
+      drawFish(f);
+    });
+
+    drawSeabed(time);
+
+    sparkles.forEach(s => {
+      s.y += s.vy * frameStep;
+      if (s.y > height + 5) {
+        s.y = -5;
+        s.x = Math.random() * width;
+      }
+      const alpha = 0.25 + 0.45 * Math.sin(time * 1.8 + s.phase);
+      ctx.fillStyle = `rgba(215, 250, 255, ${Math.max(0, alpha)})`;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    bubbles.forEach(b => {
+      b.y -= b.speed * frameStep;
+      b.x += Math.sin(time * 1.4 + b.phase) * b.wobble * 0.28;
+      if (b.y < -b.r * 2) {
+        b.y = height + b.r * 2;
+        b.x = Math.random() * width;
+      }
+      drawBubble(b);
+    });
+
+    updateAdaptiveText(timestamp);
+    requestAnimationFrame(render);
+  }
+
+  window.addEventListener('resize', () => {
+    resize();
+    lastFrame = 0;
+  }, { passive: true });
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      lastFrame = 0;
+      requestAnimationFrame(render);
+    }
+  });
+
+  resize();
+  requestAnimationFrame(render);
+})();
+  </script>
+</body>
+</html>
