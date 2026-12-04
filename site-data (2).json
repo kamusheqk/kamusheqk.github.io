@@ -1,0 +1,26 @@
+{
+  "projects": [
+    {
+      "title": "Hydra Client for DDNet",
+      "status": "В разработке",
+      "description": "Клиент для DDNet. Подробности и исходный код можно посмотреть в репозиториях GitHub.",
+      "url": "https://github.com/mrazigde-cloud?tab=repositories",
+      "button": "Посмотреть на GitHub ↗"
+    },
+    {
+      "title": "Google not api",
+      "status": "В разработке",
+      "description": "Экспериментальный проект. Подробности и исходный код можно посмотреть в репозиториях GitHub.",
+      "url": "https://github.com/mrazigde-cloud?tab=repositories",
+      "button": "Посмотреть на GitHub ↗"
+    }
+  ],
+  "update": {
+    "status": "Скоро выйдет",
+    "description": "Здесь появится информация о ближайшем обновлении."
+  },
+  "news": [],
+  "socials": {
+    "telegram": "https://t.me/kamusheqk"
+  }
+}
