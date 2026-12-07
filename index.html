@@ -871,7 +871,7 @@
           return `
             <article class="card">
               <div class="card-top">
-                <h3>${escapeText(project.name)}</h3>
+                <h3>${escapeText(project.title)}</h3>
               </div>
               <p>${escapeText(project.description || 'Описание пока не добавлено.')}</p>
               ${safeUrl ? `<a class="btn secondary" href="${escapeText(safeUrl)}" target="_blank" rel="noopener">Открыть проект ↗</a>` : ''}
