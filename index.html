@@ -687,7 +687,7 @@
       .btn, .card .btn { font-size: 18px !important; }
     }
 
-</style>
+
 
   <style id="kamushek-blue-buttons-and-mascot-hitbox">
     /* Насыщенный морской синий вместо светло-голубого. */
@@ -703,7 +703,7 @@
     }
     .btn:hover, .card .btn:hover { background: #0a91bd !important; }
     .btn.secondary:hover, .card .btn.secondary:hover { background: #087294 !important; }
-  </style>
+  
 
   <style id="update-status-custom-shape">
     /* Оформление плашки «Скоро выйдет». */
@@ -886,16 +886,34 @@
           <p>${escapeText(update.description || 'Подробности скоро появятся.')}</p>
           ${update.date ? `<small style="color:#8eafc0">${escapeText(update.date)}</small>` : ''}`;
       }
-
       const news = Array.isArray(data.news) ? data.news : [];
+      
       document.getElementById('newsList').innerHTML = news.length
-        ? news.map(item => `<article class="news">
-            <time>${escapeText(item.date || '')}</time>
-            <h3>${escapeText(item.title || 'Новость')}</h3>
-            <p>${escapeText(item.text || '')}</p>
-          </article>`).join('')
+        ? news.map(item => {
+            const images = Array.isArray(item.images) ? item.images : [];
+      
+            const imageHtml = images.map(src => {
+              const url = String(src || '');
+              const safeUrl = /^(https:\/\/|\/|\.\/|\.\.\/|assets\/)/i.test(url)
+                ? url
+                : '';
+      
+              return safeUrl
+                ? `<img class="news-image"
+                        src="${escapeText(safeUrl)}"
+                        alt="${escapeText(item.title || 'Изображение новости')}"
+                        loading="lazy">`
+                : '';
+            }).join('');
+      
+            return `<article class="news">
+              <time>${escapeText(item.date || '')}</time>
+              <h3>${escapeText(item.title || 'Новость')}</h3>
+              <p>${escapeText(item.text || '')}</p>
+              ${imageHtml ? `<div class="news-images">${imageHtml}</div>` : ''}
+            </article>`;
+          }).join('')
         : '<p class="empty">Новостей пока нет.</p>';
-    }
 
     window.__siteDataReady = fetch(DATA_URL, { cache: 'no-store' })
       .then(response => {
@@ -1876,6 +1894,33 @@ function seededRandom(seed) {
     h2, h3 { letter-spacing: 2px !important; }
     *, *::before, *::after {
       -webkit-text-stroke: 1.4px rgb(0 69 178) !important;
+    }
+    .news-images {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    
+    .news-image {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      background: #123f45;
+      border: 3px solid var(--mascot-ink);
+      border-radius: 14px;
+      box-shadow: 3px 4px 0 var(--mascot-shadow);
+    }
+    
+    @media (max-width: 500px) {
+      .news-images {
+        grid-template-columns: 1fr;
+      }
+    
+      .news-image {
+        max-height: 300px;
+      }
     }
   </style>
 </body>
