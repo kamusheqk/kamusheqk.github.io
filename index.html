@@ -878,7 +878,6 @@
             </article>`;
         }).join('');
       }
-
       if (data.update) {
         const update = data.update;
         document.getElementById('updateBox').innerHTML = `
@@ -914,7 +913,7 @@
             </article>`;
           }).join('')
         : '<p class="empty">Новостей пока нет.</p>';
-
+    }
     window.__siteDataReady = fetch(DATA_URL, { cache: 'no-store' })
       .then(response => {
         if (!response.ok) throw new Error('Файл данных пока не опубликован');
