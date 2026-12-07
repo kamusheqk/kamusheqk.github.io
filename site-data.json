@@ -3,14 +3,14 @@
     {
       "title": "Hydra Client for DDNet",
       "status": "В разработке",
-      "description": "Клиент для DDNet. Подробности и исходный код можно посмотреть в репозиториях GitHub.",
+      "description": "Клиент для DDNet с основной фишкой 4 подключений одновременно",
       "url": "https://github.com/mrazigde-cloud?tab=repositories",
       "button": "Посмотреть на GitHub ↗"
     },
     {
       "title": "Google not api",
       "status": "В разработке",
-      "description": "Экспериментальный проект. Подробности и исходный код можно посмотреть в репозиториях GitHub.",
+      "description": "Проект, похожий на Codex, который позволяет абсолютно бесплатно и без лимитов управлять вашим компьютером",
       "url": "https://github.com/mrazigde-cloud?tab=repositories",
       "button": "Посмотреть на GitHub ↗"
     }
