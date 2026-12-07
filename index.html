@@ -8,167 +8,365 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap" rel="stylesheet">
   <title>Камушек — портфолио</title>
-  <style id="reference-handwritten-font">
-    /* Comic Relief — Comic Sans-like hand-drawn font with both Cyrillic and Latin glyphs. */
-    html, body, body *, body *::before, body *::after, button, input, textarea, select {
-      font-family: "Comic Relief", cursive !important;
-    }
-    body { font-synthesis: none; }
-  </style>
 
   <style>
+    /* =========================================================
+       БАЗОВЫЕ ПЕРЕМЕННЫЕ
+       ========================================================= */
     :root {
       --bg: #061522;
-      --panel: rgba(13, 37, 54, .88);
-      --line: rgba(115, 204, 231, .18);
-      --text: #eaf8ff;
-      --muted: #9ab8c9;
-      --cyan: #75e0f2;
-      --blue: #39bce7;
+      --panel: #1c5b53;
+      --line: #527d70;
+      --text: #edf7fa;
+      --muted: #d0e4d7;
+      --cyan: #8edbd4;
+      --blue: #58bfc2;
+      --sand: #e2c58d;
+      --ink: #123b43;
+      --mascot-ink: #85ffb1;
+      --mascot-paper: #e7e2c6;
+      --mascot-shadow: #102f30;
     }
+
     * { box-sizing: border-box; }
+
     html { scroll-behavior: smooth; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    /* Единый рисованный шрифт с поддержкой кириллицы и латиницы. */
+    html, body, body *, body *::before, body *::after,
+    button, input, textarea, select {
+      font-family: "Comic Relief", cursive !important;
+      font-synthesis: none;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
       color: var(--text);
-      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      font-size: 21px;
+      -webkit-text-stroke: 1.4px rgb(0 69 178);
+      paint-order: stroke fill;
+      text-shadow: 0 4px 1px rgb(0 0 0 / 26%);
       background:
-        radial-gradient(ellipse at 75% 0%, rgba(24, 114, 147, .34), transparent 38%),
-        radial-gradient(ellipse at 0% 50%, rgba(14, 73, 105, .22), transparent 38%),
-        linear-gradient(160deg, #061522, #092337 55%, #061522);
-    }
-    a { color: inherit; }
-    .wrap { width: min(1050px, calc(100% - 32px)); margin: auto; }
-    header {
-      display: flex; justify-content: flex-end; align-items: center;
-      padding: 22px 0; gap: 16px;
-    }
-    nav { display: flex; gap: 18px; color: var(--muted); font-size: 14px; }
-    nav a { text-decoration: none; }
-    nav a:hover { color: var(--cyan); }
-    .hero {
-      min-height: 390px; display: grid; grid-template-columns: 1.15fr .85fr;
-      align-items: center; gap: 32px; padding: 45px 0 55px;
-    }
-    .eyebrow {
-      display: inline-flex; border: 1px solid var(--line); border-radius: 99px;
-      padding: 7px 12px; color: var(--cyan); font-size: 12px; letter-spacing: 1.4px;
-      background: rgba(10, 43, 62, .55);
-    }
-    h1 { font-size: clamp(38px, 7vw, 66px); line-height: 1.04; margin: 18px 0 14px; letter-spacing: -2px; }
-    .hero p { color: var(--muted); font-size: 17px; max-width: 560px; line-height: 1.7; }
-    .actions { display: flex; gap: 11px; flex-wrap: wrap; margin-top: 24px; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      min-height: 44px; padding: 11px 17px; border-radius: 13px;
-      text-decoration: none; font-weight: 750; font-size: 14px;
-      background: linear-gradient(135deg, #7be8f5, #39bce7); color: #042032;
-      box-shadow: 0 9px 24px #32b8df22;
-    }
-    .btn.secondary { background: #12364c; color: var(--text); border: 1px solid var(--line); box-shadow: none; }
-    .portrait {
-      min-height: 285px; display: grid; place-items: center; position: relative;
-      border: 1px solid var(--line); border-radius: 28px; overflow: hidden;
-      background: radial-gradient(circle at 50% 40%, #17617a, #0b2a40 65%, #081c2c);
-      box-shadow: 0 22px 65px #0004;
-    }
-    .portrait::before, .portrait::after {
-      content: ""; position: absolute; border: 1px solid #8ce9f322; border-radius: 50%;
-      width: 260px; height: 260px;
-    }
-    .portrait::after { width: 340px; height: 340px; }
-    .portrait img {
-      position: relative; z-index: 1; display: block; width: min(82%, 330px);
-      max-height: 320px; object-fit: contain; filter: drop-shadow(0 18px 25px #0005);
-    }
-    .section { padding: 28px 0 35px; }
-    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 15px; margin-bottom: 17px; }
-    h2 { font-size: clamp(24px, 4vw, 32px); margin: 0; letter-spacing: -.7px; }
-    .section-head p { color: var(--muted); margin: 5px 0 0; font-size: 14px; }
-    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
-    .card {
-      background: var(--panel); border: 1px solid var(--line); border-radius: 19px;
-      padding: 21px; box-shadow: 0 8px 22px #0002;
-    }
-    .card:hover { border-color: #60d4ed66; }
-    .card-top { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
-    h3 { margin: 0; font-size: 19px; }
-    .status {
-      flex: 0 0 auto; border-radius: 99px; padding: 5px 9px; font-size: 11px;
-      color: #a7edfa; background: #16465b; border: 1px solid #2d7288;
-    }
-    .status.released { color: #a8f4ca; background: #124334; border-color: #24684d; }
-    .status.paused { color: #ffdaa0; background: #4a351b; border-color: #785526; }
-    .card p { color: var(--muted); line-height: 1.65; margin: 13px 0 18px; white-space: pre-wrap; }
-    .card .btn { min-height: 39px; padding: 9px 13px; font-size: 13px; }
-    .update-box {
-      border: 1px solid var(--line); border-radius: 19px; padding: 20px;
-      background: linear-gradient(120deg, rgba(20, 77, 101, .65), rgba(11, 34, 51, .9));
-    }
-    .update-box p { color: var(--muted); line-height: 1.65; white-space: pre-wrap; }
-    .news-list { display: grid; gap: 12px; }
-    .news { padding: 17px 19px; border: 1px solid var(--line); border-radius: 16px; background: #0c2638cc; }
-    .news time { color: var(--cyan); font-size: 12px; }
-    .news h3 { margin: 5px 0 6px; }
-    .news p { color: var(--muted); margin: 0; line-height: 1.6; white-space: pre-wrap; }
-    .empty { color: var(--muted); font-size: 14px; }
-    footer { border-top: 1px solid var(--line); margin-top: 30px; padding: 23px 0 35px; color: #7899ad; font-size: 13px; text-align: center; }
-    @media (max-width: 700px) {
-      .hero { grid-template-columns: 1fr; padding: 35px 0 28px; gap: 22px; }
-      .portrait { min-height: 230px; }
-      .portrait img { max-height: 245px; }
-      .cards { grid-template-columns: 1fr; }
-      header { align-items: flex-start; }
-      nav { gap: 11px; flex-wrap: wrap; justify-content: end; font-size: 12px; }
-    }
-    @media (max-width: 430px) {
-      .wrap { width: min(100% - 24px, 1050px); }
-      header { flex-direction: column; }
-      nav { justify-content: flex-start; }
-      .card { padding: 17px; }
-      .card-top { flex-direction: column; }
-    }
-  
-    html, body { min-height: 100%; }
-    body {
-      background: transparent;
+        radial-gradient(ellipse at 82% 10%, rgba(76, 171, 168, .13), transparent 34%),
+        radial-gradient(ellipse at 12% 72%, rgba(40, 116, 127, .12), transparent 38%),
+        transparent;
       position: relative;
       isolation: isolate;
     }
-    #kamushek-bg {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      z-index: -1;
-      pointer-events: none;
-      /* Отдельный слой композитора уменьшает лишнюю перерисовку фона при прокрутке. */
-      transform: translate3d(0, 0, 0);
-      will-change: transform;
-      backface-visibility: hidden;
-    }
+
+    a { color: inherit; }
+
     .wrap {
+      width: min(940px, calc(100% - 36px));
+      margin: auto;
       position: relative;
       z-index: 1;
     }
-    /* Персонаж вынесен на отдельный верхний слой, чтобы всегда быть
-       поверх текста, карточек и остальных элементов страницы. */
-    #kamushek-mascot-layer {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      z-index: 2;
-      pointer-events: none;
-      transform: translate3d(0, 0, 0);
-      will-change: transform;
+
+    /* ---------- Header / nav ---------- */
+    header {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      padding: 20px 0 12px;
+      gap: 16px;
     }
 
-    /* Плавная смена цвета текста и аккуратная контрастная обводка. */
+    nav {
+      display: flex;
+      gap: 7px;
+      padding: 5px 9px;
+      border: 3.5px solid var(--mascot-ink);
+      border-radius: 22px 17px 25px 19px / 18px 24px 16px 22px;
+      background: #0f4145;
+      box-shadow: 4px 5px 0 var(--mascot-shadow);
+      color: var(--muted);
+      font-size: 18px;
+      transform: rotate(-.35deg);
+    }
+
+    nav a {
+      padding: 8px 13px;
+      border-radius: 15px 11px 17px 13px / 12px 16px 11px 15px;
+      text-decoration: none;
+      color: #d9eee0;
+      transition: background .2s ease, color .2s ease;
+    }
+    nav a:hover { color: #fff3d4; background: #765f37; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      min-height: 310px;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: center;
+      gap: 28px;
+      padding: 34px 0 42px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      padding: 7px 12px;
+      border: 3.5px solid var(--mascot-ink);
+      border-radius: 13px 17px 11px 15px / 15px 12px 17px 13px;
+      background: #e2c58d;
+      color: #244b4b;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      box-shadow: 4px 5px 0 var(--mascot-shadow);
+      transform: rotate(-1deg);
+    }
+
+    h1 {
+      font-size: clamp(48px, 8vw, 82px);
+      line-height: 1.04;
+      margin: 12px 0;
+      letter-spacing: 0;
+      color: #f0e8c9;
+      text-shadow: 2px 2px 0 rgba(12, 49, 53, .9);
+    }
+
+    h2 {
+      font-size: clamp(32px, 5vw, 42px);
+      margin: 0;
+      letter-spacing: 2px !important;
+      color: #f0e8c9;
+      text-shadow: 2px 2px 0 rgba(12, 49, 53, .9);
+    }
+
+    h3 {
+      font-size: 26px;
+      margin: 0;
+      letter-spacing: 2px !important;
+      color: #f0e8c9;
+      text-shadow: 2px 2px 0 rgba(12, 49, 53, .9);
+    }
+
+    .hero > div > p {
+      color: #d0e4d7;
+      font-size: 24px !important;
+      line-height: 0.9 !important;
+      max-width: 560px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 9px 14px;
+      border: 3.5px solid #123f4a !important;
+      border-radius: 17px 13px 19px 14px / 14px 18px 13px 17px;
+      background: #087fa8 !important;
+      color: #f2fbff !important;
+      font-size: 19px;
+      font-weight: 850;
+      text-decoration: none;
+      box-shadow: 4px 5px 0 var(--mascot-ink);
+      text-shadow: none;
+      transition: transform .12s ease, box-shadow .12s ease, background .15s ease;
+    }
+    .btn:hover {
+      background: #0a91bd !important;
+      transform: translate(1px, 2px);
+      box-shadow: 2px 2px 0 var(--mascot-ink);
+    }
+    .btn.secondary {
+      background: #075c7a !important;
+      color: #f2fbff !important;
+      border-radius: 13px 19px 14px 17px / 17px 13px 18px 14px;
+    }
+    .btn.secondary:hover { background: #087294 !important; }
+
+    .card .btn { min-height: 36px; font-size: 19px !important; }
+
+    /* ---------- Portrait ---------- */
+    .portrait {
+      min-height: 240px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      border: 4px solid var(--mascot-ink);
+      border-radius: 47% 53% 45% 55% / 35% 39% 61% 65%;
+      background: #397c78;
+      box-shadow: 5px 6px 0 var(--mascot-ink);
+    }
+    .portrait::before, .portrait::after {
+      content: "";
+      position: absolute;
+      border: 2px dashed #e8f2d9;
+      border-radius: 48% 52% 43% 57%;
+      width: 260px;
+      height: 260px;
+    }
+    .portrait::after { width: 340px; height: 340px; }
+    .portrait img {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: min(82%, 330px);
+      max-height: 320px;
+      object-fit: contain;
+    }
+
+    /* ---------- Sections & cards ---------- */
+    main > .section + .section { margin-top: 18px !important; }
+
+    .section { padding: 25px 0 26px; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 15px;
+      margin-bottom: 13px;
+    }
+    .section-head p { color: #9fbfbb; margin: 5px 0 0; font-size: 21px !important; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .card,
+    .update-box,
+    .news {
+      border: 4px solid var(--mascot-ink);
+      border-radius: 19px 15px 22px 16px / 16px 21px 14px 19px;
+      padding: 20px;
+      background: #1c5b53;
+      box-shadow: 5px 6px 0 var(--mascot-ink);
+    }
+
+    .card { position: relative; overflow: hidden; }
+    .card:nth-child(even),
+    .news:nth-child(even) {
+      border-radius: 15px 22px 16px 20px / 21px 14px 19px 16px;
+    }
+    .card:nth-child(3n) { transform: rotate(-.25deg); }
+    .card:nth-child(3n + 2) { transform: rotate(.2deg); }
+    .card:hover { border-color: #e2c58d; transform: translateY(-2px) rotate(0deg); }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      width: 54px;
+      height: 8px;
+      top: 0;
+      left: 18px;
+      border: 2px solid var(--mascot-ink);
+      border-top: 0;
+      border-radius: 2px 3px 8px 5px;
+      background: var(--sand);
+      transform: rotate(-2deg);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 10px;
+    }
+
+    .card p, .update-box p, .news p {
+      color: #d0e4d7;
+      font-size: 21px !important;
+      line-height: 1.6 !important;
+      margin: 10px 0 15px;
+      white-space: pre-wrap;
+    }
+
+    .status {
+      flex: 0 0 auto;
+      border: 2.5px solid #163f43;
+      border-radius: 12px 9px 13px 10px / 10px 13px 9px 12px;
+      padding: 3px 9px;
+      font-size: 17px !important;
+      font-weight: 800;
+      color: #21494a;
+      background: #8ed3c2;
+      box-shadow: 2px 3px 0 var(--mascot-ink);
+    }
+    .status.released { background: #b6d69a; color: #294c3d; border-color: #294c3d; }
+    .status.paused { background: #e2c58d; color: #59452b; border-color: #59452b; }
+
+    /* Плашка «Скоро выйдет» */
+    #updateBox > .status {
+      box-shadow: 2px 3px 0 #c5ffd0 !important;
+      border-radius: 123px !important;
+    }
+
+    /* ---------- News ---------- */
+    .news-list { display: grid; gap: 9px; }
+    .news time {
+      color: #f0d39a;
+      font-size: 17px !important;
+      font-weight: 800;
+    }
+    .news h3 { margin: 5px 0 6px; }
+    .news p { margin: 0; }
+
+    /* Пустое состояние повторяет панель обновлений. */
+    #newsList:has(> .empty) {
+      display: block;
+      border: 4px solid var(--mascot-ink);
+      border-radius: 19px 15px 22px 16px / 16px 21px 14px 19px;
+      padding: 20px;
+      background: #1c5b53;
+      box-shadow: 5px 6px 0 var(--mascot-ink);
+    }
+    #newsList > .empty,
+    .empty {
+      margin: 1em 0;
+      color: var(--muted) !important;
+      font-size: 18px !important;
+      line-height: 1.65 !important;
+      text-shadow: 0 4px 1px rgb(0 0 0 / 26%) !important;
+    }
+
+    .news-images {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .news-image {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      background: #123f45;
+      border: 3px solid var(--mascot-ink);
+      border-radius: 14px;
+      box-shadow: 3px 4px 0 var(--mascot-shadow);
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      margin-top: 0;
+      padding: 0;
+      border-top: 3px solid #539573;
+      color: #ffffff;
+      font-size: 18px !important;
+      font-weight: 300 !important;
+      text-align: center;
+    }
+
+    /* ---------- Adaptive text ---------- */
     .adaptive-text {
       -webkit-text-stroke: 0.65px var(--adaptive-stroke, rgba(125, 225, 255, .72));
       paint-order: stroke fill;
@@ -182,8 +380,35 @@
       .adaptive-text { transition-duration: .01ms; }
     }
 
-    /* Анимация по исходному Lua-коду: сначала сужение до вертикальной
-       полосы, затем одновременное расширение по ширине и схлопывание по высоте. */
+    /* =========================================================
+       КАНВАСЫ
+       ========================================================= */
+    #kamushek-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: -1;
+      pointer-events: none;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+
+    #kamushek-mascot-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 2;
+      pointer-events: none;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+    }
+
+    /* ---------- Loading screen ---------- */
     #loading-screen {
       position: fixed;
       left: 50%;
@@ -197,29 +422,37 @@
       transform: translate(-50%, -50%);
       visibility: visible;
       pointer-events: all;
+      overflow: hidden;
     }
     #loading-screen.is-animating {
       animation: screen-shape-close 1.5s forwards;
     }
+    /* Первая треть — сужение до вертикальной полосы,
+       затем одновременное расширение по ширине и схлопывание по высоте. */
     @keyframes screen-shape-close {
       0% {
         width: 100vw;
         height: 100vh;
         height: 100dvh;
-        border-radius: 0;
+        opacity: 1;
         animation-timing-function: cubic-bezier(.16, 1, .3, 1);
       }
       33.333% {
         width: 200px;
         height: 100vh;
         height: 100dvh;
-        border-radius: 0;
+        opacity: 1;
         animation-timing-function: cubic-bezier(.42, 0, .58, 1);
+      }
+      99.99% {
+        width: 100vw;
+        height: 0;
+        opacity: 1;
       }
       100% {
         width: 100vw;
         height: 0;
-        border-radius: 0;
+        opacity: 0;
         visibility: hidden;
       }
     }
@@ -227,577 +460,63 @@
       #loading-screen.is-animating { animation-duration: .01ms; }
     }
 
-
-
-    /* Более простой и спокойный интерфейс без лишнего декора. */
-    :root {
-      --panel: rgba(7, 28, 42, .78);
-      --line: rgba(190, 225, 235, .13);
-      --text: #edf7fa;
-      --muted: #b0c2ca;
-      --cyan: #8bd8e6;
-      --blue: #62c4d8;
-    }
-    .wrap { width: min(940px, calc(100% - 36px)); }
-    header { justify-content: flex-start; padding: 18px 0; }
-    nav { gap: 22px; font-size: 14px; }
-    nav a { padding: 5px 0; }
-    nav a:hover { color: #fff; }
-    .hero {
-      min-height: 310px;
-      grid-template-columns: 1.2fr .8fr;
-      gap: 28px;
-      padding: 30px 0 42px;
-    }
-    .eyebrow {
-      border: 0;
-      border-radius: 0;
-      padding: 0;
-      background: none;
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: 1px;
-    }
-    h1 { font-size: clamp(34px, 6vw, 54px); letter-spacing: -1.5px; margin: 12px 0; }
-    .hero p { font-size: 15px; line-height: 1.6; }
-    .actions { gap: 9px; margin-top: 20px; }
-    .btn {
-      min-height: 40px;
-      padding: 9px 14px;
-      border-radius: 7px;
-      box-shadow: none;
-      background: #8bd8e6;
-      font-size: 13px;
-    }
-    .btn.secondary {
-      background: rgba(7, 28, 42, .55);
-      border: 1px solid var(--line);
-      color: var(--text);
-    }
-    .portrait {
-      min-height: 240px;
-      border: 0;
-      border-radius: 10px;
-      background: rgba(5, 25, 38, .32);
-      box-shadow: none;
-    }
-    .portrait::before, .portrait::after { display: none; }
-    .portrait img { width: min(78%, 280px); max-height: 270px; filter: none; }
-    .section { padding: 22px 0 26px; }
-    .section-head { margin-bottom: 13px; }
-    h2 { font-size: clamp(22px, 3.5vw, 28px); letter-spacing: -.3px; }
-    .section-head p { font-size: 13px; }
-    .cards { gap: 11px; }
-    .card {
-      border-radius: 9px;
-      border: 1px solid var(--line);
-      padding: 17px;
-      box-shadow: none;
-      background: rgba(5, 25, 38, .66);
-    }
-    .card:hover { border-color: rgba(190, 225, 235, .25); }
-    h3 { font-size: 17px; }
-    .status {
-      border-radius: 4px;
-      padding: 3px 7px;
-      font-size: 10px;
-      color: #b9dce4;
-      background: rgba(139, 216, 230, .09);
-      border: 1px solid var(--line);
-    }
-    .status.released, .status.paused {
-      color: #c8d9dc;
-      background: rgba(255,255,255,.05);
-      border-color: var(--line);
-    }
-    .card p, .update-box p, .news p { font-size: 14px; line-height: 1.55; }
-    .card p { margin: 10px 0 15px; }
-    .card .btn { min-height: 36px; border-radius: 6px; }
-    .update-box, .news {
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: 16px;
-      background: rgba(5, 25, 38, .66);
-    }
-    .update-box { background: rgba(5, 25, 38, .66); }
-    .news-list { gap: 9px; }
-    .news time { color: var(--muted); }
-    footer { margin-top: 22px; padding: 18px 0 28px; }
+    /* ---------- Адаптив ---------- */
     @media (max-width: 700px) {
-      .hero { grid-template-columns: 1fr; min-height: auto; padding: 26px 0 24px; gap: 16px; }
+      body { font-size: 20px; }
+      nav { font-size: 17px; }
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 26px 0 24px;
+        gap: 16px;
+      }
       .portrait { min-height: 190px; }
       .portrait img { max-height: 210px; }
       .cards { grid-template-columns: 1fr; }
+      .card:nth-child(3n), .card:nth-child(3n + 2) { transform: none; }
+      .hero > div > p { font-size: 19px !important; }
+      .card p, .update-box p, .news p, .section-head p { font-size: 19px !important; }
+      .btn, .card .btn { font-size: 18px !important; }
+      .news-images { grid-template-columns: 1fr; }
+      .news-image { max-height: 300px; }
     }
+
     @media (max-width: 430px) {
       .wrap { width: calc(100% - 28px); }
       header { flex-direction: row; }
-      nav { gap: 16px; font-size: 13px; flex-wrap: wrap; justify-content: flex-start; }
-      .card-top { flex-direction: row; align-items: center; }
-    }
-
-
-    /* Интерфейс в морской палитре Камушка: мягкие формы, вода и песок. */
-    :root {
-      --panel: rgba(8, 39, 54, .76);
-      --line: rgba(133, 211, 218, .22);
-      --text: #e8f7f3;
-      --muted: #a9c8c6;
-      --cyan: #8edbd4;
-      --blue: #58bfc2;
-      --sand: #d7bd8c;
-    }
-    body {
-      background:
-        radial-gradient(ellipse at 82% 10%, rgba(76, 171, 168, .13), transparent 34%),
-        radial-gradient(ellipse at 12% 72%, rgba(40, 116, 127, .12), transparent 38%),
-        transparent;
-    }
-    header { padding: 20px 0 12px; }
-    nav {
-      gap: 7px;
-      padding: 6px;
-      border: 1px solid rgba(133, 211, 218, .15);
-      border-radius: 999px;
-      background: rgba(6, 32, 45, .55);
-      backdrop-filter: blur(8px);
-    }
-    nav a {
-      padding: 8px 13px;
-      border-radius: 999px;
-      transition: background .2s ease, color .2s ease;
-    }
-    nav a:hover { color: #effffb; background: rgba(117, 204, 194, .13); }
-    .hero { padding-top: 34px; }
-    .eyebrow {
-      color: var(--sand);
-      letter-spacing: 1.5px;
-    }
-    h1 { color: #e8f7f3; }
-    .hero p { color: #b2ceca; }
-    .btn {
-      border-radius: 999px;
-      background: linear-gradient(135deg, #a5e3d8, #64c5c4);
-      color: #10343a;
-      box-shadow: 0 5px 16px rgba(49, 157, 157, .16);
-    }
-    .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
-    .btn.secondary {
-      border-radius: 999px;
-      background: rgba(9, 48, 59, .62);
-      border-color: rgba(143, 207, 199, .25);
-      color: #d9efea;
-    }
-    .portrait {
-      border: 1px solid rgba(139, 211, 202, .18);
-      border-radius: 34% 34% 27% 27% / 25% 25% 18% 18%;
-      background: radial-gradient(ellipse at 50% 42%, rgba(75, 164, 158, .3), rgba(8, 48, 61, .28) 68%);
-      box-shadow: inset 0 0 35px rgba(105, 204, 190, .05);
-    }
-    .portrait img { filter: drop-shadow(0 10px 18px rgba(0, 15, 24, .32)); }
-    .section { padding-top: 25px; }
-    h2 { color: #e0f2ed; }
-    .section-head p { color: #9fbfbb; }
-    .card, .update-box, .news {
-      border: 1px solid rgba(133, 202, 198, .18);
-      border-radius: 17px;
-      background: linear-gradient(145deg, rgba(10, 48, 61, .78), rgba(5, 30, 44, .78));
-      box-shadow: 0 7px 22px rgba(0, 12, 22, .12);
-    }
-    .card { position: relative; overflow: hidden; }
-    .card::before {
-      content: "";
-      position: absolute;
-      width: 82px; height: 5px;
-      top: 0; left: 17px;
-      border-radius: 0 0 8px 8px;
-      background: rgba(142, 219, 212, .55);
-    }
-    .card:hover { border-color: rgba(142, 219, 212, .4); }
-    .status {
-      border-radius: 999px;
-      color: #bce8dc;
-      background: rgba(115, 190, 172, .12);
-      border-color: rgba(142, 219, 194, .2);
-    }
-    .status.released { color: #c9ead4; background: rgba(99, 164, 122, .14); }
-    .status.paused { color: #ead8b1; background: rgba(190, 155, 94, .13); }
-    .news time { color: var(--sand); }
-    footer { border-color: rgba(133, 202, 198, .14); color: #89aaa7; }
-    @media (max-width: 430px) {
-      nav { gap: 2px; padding: 4px; }
+      nav { gap: 2px; padding: 4px; font-size: 16px; flex-wrap: wrap; justify-content: flex-start; }
       nav a { padding: 7px 9px; }
-      .portrait { border-radius: 28px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .btn, nav a { transition: none; }
-    }
-
-
-    /* Рисованный стиль: будто элементы интерфейса нарисованы от руки. */
-    :root {
-      --ink: #123b43;
-      --paper: #d8eee0;
-      --paper-light: #e8f2d9;
-      --seafoam: #8ed3c2;
-      --sand: #e2c58d;
-    }
-    header nav {
-      border: 2px solid var(--ink);
-      border-radius: 17px 22px 16px 20px / 18px 15px 21px 17px;
-      background: rgba(15, 65, 69, .82);
-      box-shadow: 3px 4px 0 rgba(5, 28, 35, .48);
-      backdrop-filter: none;
-    }
-    nav a {
-      border-radius: 12px 15px 11px 14px;
-      color: #d9eee0;
-    }
-    nav a:hover { background: rgba(226, 197, 141, .2); color: #fff3d4; }
-    .eyebrow {
-      border: 2px solid var(--ink);
-      border-radius: 9px 13px 10px 12px;
-      background: var(--sand);
-      color: #244b4b;
-      font-weight: 800;
-      letter-spacing: 1px;
-      box-shadow: 2px 3px 0 rgba(5, 28, 35, .45);
-    }
-    h1, h2, h3 {
-      color: #f0e8c9;
-      text-shadow: 2px 2px 0 rgba(12, 49, 53, .9);
-      letter-spacing: .1px;
-    }
-    .hero p, .section-head p, .card p, .update-box p, .news p { color: #d0e4d7; }
-    .btn {
-      border: 2px solid var(--ink);
-      border-radius: 12px 16px 11px 15px;
-      background: var(--sand);
-      color: #23464a;
-      box-shadow: 3px 4px 0 var(--ink);
-      font-weight: 850;
-      transition: transform .12s ease, box-shadow .12s ease;
-    }
-    .btn:hover { filter: none; transform: translate(1px, 2px); box-shadow: 2px 2px 0 var(--ink); }
-    .btn.secondary {
-      border: 2px solid var(--ink);
-      border-radius: 13px 10px 15px 11px;
-      background: var(--seafoam);
-      color: #183f43;
-      box-shadow: 3px 4px 0 var(--ink);
-    }
-    .portrait {
-      border: 3px solid var(--ink);
-      border-radius: 43% 57% 48% 52% / 34% 39% 61% 66%;
-      background:
-        radial-gradient(circle at 20% 25%, rgba(226,197,141,.22) 0 5px, transparent 6px),
-        radial-gradient(circle at 78% 70%, rgba(226,197,141,.2) 0 4px, transparent 5px),
-        #397c78;
-      box-shadow: 5px 6px 0 rgba(5, 28, 35, .55);
-    }
-    .portrait::before, .portrait::after {
-      border: 2px dashed rgba(232, 242, 217, .55);
-      border-radius: 48% 52% 43% 57%;
-    }
-    .card, .update-box, .news {
-      border: 2px solid var(--ink);
-      border-radius: 13px 17px 12px 16px / 15px 12px 17px 13px;
-      background: rgba(28, 91, 83, .91);
-      box-shadow: 4px 5px 0 rgba(5, 28, 35, .48);
-    }
-    .card:nth-child(even), .news:nth-child(even) {
-      border-radius: 17px 12px 16px 13px / 12px 16px 13px 17px;
-    }
-    .card::before {
-      height: 7px;
-      width: 54px;
-      left: 18px;
-      top: 0;
-      border-radius: 0 0 9px 6px;
-      background: var(--sand);
-      transform: rotate(-2deg);
-    }
-    .status {
-      border: 1.5px solid #163f43;
-      border-radius: 8px 11px 8px 10px;
-      background: #8ed3c2;
-      color: #21494a;
-      font-weight: 800;
-    }
-    .status.released { background: #b6d69a; color: #294c3d; border-color: #294c3d; }
-    .status.paused { background: #e2c58d; color: #59452b; border-color: #59452b; }
-    .news time { color: #f0d39a; font-weight: 800; }
-    footer { border-top: 2px dashed rgba(226, 197, 141, .5); color: #c4d9c9; }
-    @media (max-width: 430px) {
+      .card { padding: 17px; }
+      .card-top { flex-direction: row; align-items: center; }
       .portrait { border-radius: 31% 69% 45% 55% / 28% 35% 65% 72%; }
     }
 
-
-
-    /* Более близкий к маскоту рисованный стиль: толстая обводка и живые формы. */
-    :root {
-      --mascot-ink: #85ffb1;
-      --mascot-paper: #e7e2c6;
-      --mascot-shadow: #102f30;
-    }
-    body, button, input, textarea, select {
-      font-family: "Comic Relief", cursive;
-    }
-    h1, h2, h3, nav, .eyebrow, .btn, .status {
-      font-family: "Comic Relief", cursive;
-      font-weight: 800;
-    }
-    h1 { letter-spacing: 0; }
-    h2, h3 { letter-spacing: .1px; }
-    .hero p, .section-head p, .card p, .update-box p, .news p {
-      font-family: "Comic Relief", cursive;
-      font-weight: 500;
-      line-height: 1.58;
-    }
-    header nav, .eyebrow, .btn, .portrait, .card, .update-box, .news, .status {
-      border-color: var(--mascot-ink);
-      border-width: 3.5px;
-      box-shadow: 4px 5px 0 var(--mascot-shadow);
-    }
-    header nav {
-      border-radius: 22px 17px 25px 19px / 18px 24px 16px 22px;
-      padding: 5px 9px;
-      transform: rotate(-.35deg);
-    }
-    nav a { border-radius: 15px 11px 17px 13px / 12px 16px 11px 15px; }
-    .eyebrow {
-      border-radius: 13px 17px 11px 15px / 15px 12px 17px 13px;
-      transform: rotate(-1deg);
-    }
-    .btn {
-      border-radius: 17px 13px 19px 14px / 14px 18px 13px 17px;
-      box-shadow: 4px 5px 0 var(--mascot-ink);
-      text-shadow: none;
-    }
-    .btn.secondary {
-      border-width: 3.5px;
-      border-color: var(--mascot-ink);
-      border-radius: 13px 19px 14px 17px / 17px 13px 18px 14px;
-      box-shadow: 4px 5px 0 var(--mascot-ink);
-    }
-    .portrait {
-      border-width: 4px;
-      border-radius: 47% 53% 45% 55% / 35% 39% 61% 65%;
-      box-shadow: 5px 6px 0 var(--mascot-ink);
-    }
-    .card, .update-box, .news {
-      border-width: 4px;
-      border-radius: 19px 15px 22px 16px / 16px 21px 14px 19px;
-      box-shadow: 5px 6px 0 var(--mascot-ink);
-    }
-    .card:nth-child(even), .news:nth-child(even) {
-      border-radius: 15px 22px 16px 20px / 21px 14px 19px 16px;
-    }
-    .card:nth-child(3n) { transform: rotate(-.25deg); }
-    .card:nth-child(3n + 2) { transform: rotate(.2deg); }
-    .card:hover { transform: translateY(-2px) rotate(0deg); }
-    .status {
-      border-width: 2.5px;
-      border-radius: 12px 9px 13px 10px / 10px 13px 9px 12px;
-      box-shadow: 2px 3px 0 var(--mascot-ink);
-      font-size: 12px;
-    }
-    .card::before {
-      height: 8px;
-      border: 2px solid var(--mascot-ink);
-      border-top: 0;
-      border-radius: 2px 3px 8px 5px;
-    }
-    .news time { font-family: "Comic Relief", cursive; }
-    footer { border-top-width: 3px; }
-    @media (max-width: 700px) {
-      .card:nth-child(3n), .card:nth-child(3n + 2) { transform: none; }
-    }
-
-
-    /* Единый рисованный шрифт с поддержкой кириллицы и латиницы. */
-    html, body, body *, body *::before, body *::after, button, input, textarea, select {
-      font-family: "Comic Relief", cursive !important;
-      font-synthesis: none;
-    }
-
-    /* Увеличенный текст для более комфортного чтения. */
-    body { font-size: 18px; }
-    nav { font-size: 16px; }
-    h1 { font-size: clamp(42px, 7.4vw, 72px); }
-    h2 { font-size: clamp(27px, 4.3vw, 36px); }
-    h3 { font-size: 22px; }
-    .hero p, .card p, .update-box p, .news p { font-size: 18px; line-height: 1.65; }
-    .section-head p { font-size: 16px; }
-    .btn { font-size: 16px; }
-    .card .btn { font-size: 15px; }
-    .status, .news time, .eyebrow { font-size: 14px; }
-    .empty, footer { font-size: 15px; }
-    @media (max-width: 700px) {
-      nav { font-size: 15px; }
-      .hero p, .card p, .update-box p, .news p { font-size: 17px; }
-      .section-head p { font-size: 15px; }
-    }
-
-    /* Непрозрачные заливки интерфейса — фон-маскот остаётся отдельным слоем. */
-    :root {
-      --panel: #1c5b53;
-      --line: #527d70;
-      --muted: #d0e4d7;
-    }
-    header nav { background: #0f4145; }
-    nav a:hover { background: #765f37; }
-    .eyebrow { background: #e2c58d; }
-    .btn { background: #e2c58d; }
-    .btn.secondary { background: #8ed3c2; }
-    .portrait {
-      background: #397c78;
-      box-shadow: 5px 6px 0 #173d3a;
-    }
-    .portrait::before, .portrait::after { border-color: #e8f2d9; }
-    .card, .update-box, .news { background: #1c5b53; }
-    .status { background: #8ed3c2; }
-    .status.released { background: #b6d69a; }
-    .status.paused { background: #e2c58d; }
-    .news time { color: #f0d39a; }
-    footer { border-top-color: #b08f55; }
-    .adaptive-text {
-      -webkit-text-stroke-color: #bcecf0;
-      text-shadow: 1px 1px 0 #123b43;
-    }
-    .card:hover { border-color: #e2c58d; }
-
-
-    /* Дополнительное увеличение текста во всех основных блоках. */
-    body { font-size: 21px !important; }
-    nav, header nav { font-size: 18px !important; }
-    h1 { font-size: clamp(48px, 8vw, 82px) !important; }
-    h2 { font-size: clamp(32px, 5vw, 42px) !important; }
-    h3 { font-size: 26px !important; }
-    .hero p, .card p, .update-box p, .news p,
-    .section-head p { font-size: 21px !important; line-height: 1.6 !important; }
-    .btn, .card .btn { font-size: 19px !important; }
-    .status, .news time, .eyebrow { font-size: 17px !important; }
-    .empty, footer { font-size: 18px !important; }
-    @media (max-width: 700px) {
-      body { font-size: 20px !important; }
-      nav, header nav { font-size: 17px !important; }
-      .hero p, .card p, .update-box p, .news p,
-      .section-head p { font-size: 19px !important; }
-      .btn, .card .btn { font-size: 18px !important; }
-    }
-
-
-
-  <style id="kamushek-blue-buttons-and-mascot-hitbox">
-    /* Насыщенный морской синий вместо светло-голубого. */
-    .btn, .card .btn {
-      background: #087fa8 !important;
-      color: #f2fbff !important;
-      border-color: #123f4a !important;
-    }
-    .btn.secondary, .card .btn.secondary {
-      background: #075c7a !important;
-      color: #f2fbff !important;
-      border-color: #123f4a !important;
-    }
-    .btn:hover, .card .btn:hover { background: #0a91bd !important; }
-    .btn.secondary:hover, .card .btn.secondary:hover { background: #087294 !important; }
-  
-
-  <style id="update-status-custom-shape">
-    /* Оформление плашки «Скоро выйдет». */
-    #updateBox > .status {
-      box-shadow: 2px 3px 0 #c5ffd0 !important;
-      border-radius: 123px 123px 123px 123px / 123px 123px 123px 123px !important;
+    /* Скрытый текст для скринридеров */
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
   </style>
-
-
-  <style id="kamushek-text-outline-and-bubbles-polish">
-    /* Едва заметная обводка помогает тексту читаться на движущемся фоне. */
-    body {
-      -webkit-text-stroke: 0.45px rgba(5, 29, 43, 0.82);
-      paint-order: stroke fill;
-      text-shadow: 0 4px 1px rgb(0 0 0 / 26%);
-    }
-    /* Точный размер и межстрочный интервал для описания в первом экране. */
-    .hero > div > p {
-      font-size: 24px !important;
-      line-height: 0.9 !important;
-    }
-  </style>
-
-
-  <style id="footer-branding-update">
-    footer {
-      font-size: 18px !important;
-      color: #92ffac !important;
-      margin-top: 0 !important;
-      border-top-width: 3px !important;
-      border-top-color: #539573 !important;
-      font-weight: 300 !important;
-    }
-  
-    /* Footer text: no inner spacing and pure white text. */
-    footer { padding: 0 !important; color: #ffffff !important; }
-</style>
-
-
-  <style id="body-text-stroke-and-empty-news-color">
-    body { -webkit-text-stroke: 1.4px rgb(74 132 111); }
-    #newsList .empty, .news-list .empty {
-      color: var(--muted) !important;
-    }
-  </style>
-
-  <style id="news-match-updates-panel">
-    /* Новости оформлены в том же стиле, что и блок «Обновления». */
-    .news {
-      border: 4px solid var(--mascot-ink) !important;
-      border-radius: 19px 15px 22px 16px / 16px 21px 14px 19px !important;
-      padding: 20px !important;
-      background: #1c5b53 !important;
-      box-shadow: 5px 6px 0 var(--mascot-ink) !important;
-    }
-    .news:nth-child(even) {
-      border-radius: 19px 15px 22px 16px / 16px 21px 14px 19px !important;
-    }
-    #newsList:has(> .empty) {
-      display: block;
-      border: 4px solid var(--mascot-ink);
-      border-radius: 19px 15px 22px 16px / 16px 21px 14px 19px;
-      padding: 20px;
-      background: #1c5b53;
-      box-shadow: 5px 6px 0 var(--mascot-ink);
-    }
-    /* Пустое состояние новостей повторяет внутренние отступы и цвет текста блока обновлений. */
-    #newsList > .empty {
-      margin: 1em 0;
-      color: var(--muted) !important;
-      font-size: 18px !important;
-      line-height: 1.65 !important;
-      text-shadow: 0 4px 1px rgb(0 0 0 / 26%) !important;
-    }
-    .news p { color: var(--muted) !important; }
-  </style>
-
-
-  <style id="kamushek-section-spacing">
-    main > .section + .section {
-      margin-top: 18px !important;
-    }
-  </style>
-
 </head>
 <body>
   <div id="loading-screen" aria-hidden="true"></div>
   <canvas id="kamushek-bg" aria-hidden="true"></canvas>
   <canvas id="kamushek-mascot-layer" aria-hidden="true"></canvas>
 
+  <!-- Доступное описание декоративного маскота -->
+  <p class="sr-only">
+    Камушек — весёлый пушистый красный зверёк, плавающий на дне моря.
+    Нажмите на него, чтобы он обрадовался.
+  </p>
+
   <div class="wrap">
     <header>
-      <nav>
+      <nav aria-label="Основная навигация">
         <a href="#projects">Проекты</a>
         <a href="#updates">Обновления</a>
         <a href="#news">Новости</a>
@@ -807,8 +526,8 @@
     <main>
       <section class="hero">
         <div>
-          <h1>Привет, я Камушек</h1>
-          <p>Здесь собраны мои проекты, эксперименты и новости об их разработке.</p>
+          <h1 class="adaptive-text">Привет, я Камушек</h1>
+          <p class="adaptive-text">Здесь собраны мои проекты, эксперименты и новости об их разработке.</p>
           <div class="actions">
             <a class="btn" href="#projects">Мои проекты <span>↘</span></a>
             <a class="btn secondary" href="https://github.com/mrazigde-cloud" target="_blank" rel="noopener">Мой GitHub ↗</a>
@@ -825,7 +544,7 @@
       </section>
 
       <section class="section" id="projects">
-        <div class="section-head"><div><h2>Мои проекты</h2></div></div>
+        <div class="section-head"><div><h2 class="adaptive-text">Мои проекты</h2></div></div>
         <div class="cards" id="projectCards">
           <article class="card"><h3>Hydra Client for DDNet</h3><p>Описание проекта скоро появится.</p></article>
           <article class="card"><h3>Google not api</h3><p>Описание проекта скоро появится.</p></article>
@@ -833,19 +552,22 @@
       </section>
 
       <section class="section" id="updates">
-        <div class="section-head"><div><h2>Обновления</h2></div></div>
+        <div class="section-head"><div><h2 class="adaptive-text">Обновления</h2></div></div>
         <div class="update-box" id="updateBox"><p>Здесь появится информация о ближайшем обновлении.</p></div>
       </section>
 
       <section class="section" id="news">
-        <div class="section-head"><div><h2>Новости</h2></div></div>
+        <div class="section-head"><div><h2 class="adaptive-text">Новости</h2></div></div>
         <div class="news-list" id="newsList"><p class="empty">Новостей пока нет.</p></div>
       </section>
     </main>
-    <footer>Знаем что делаем</footer>
+    <footer class="adaptive-text">Знаем что делаем</footer>
   </div>
 
   <script>
+    /* =========================================================
+       ЗАГРУЗКА ДАННЫХ
+       ========================================================= */
     const DATA_URL = 'site-data.json';
 
     function escapeText(value) {
@@ -868,43 +590,41 @@
         projectCards.innerHTML = projects.map(project => {
           const url = String(project.url || '');
           const safeUrl = /^https:\/\/[a-z0-9.-]+/i.test(url) ? url : '';
+          const cls = statusClass(project.status);
           return `
             <article class="card">
               <div class="card-top">
                 <h3>${escapeText(project.title)}</h3>
+                ${project.status ? `<span class="status ${cls}">${escapeText(project.status)}</span>` : ''}
               </div>
               <p>${escapeText(project.description || 'Описание пока не добавлено.')}</p>
               ${safeUrl ? `<a class="btn secondary" href="${escapeText(safeUrl)}" target="_blank" rel="noopener">Открыть проект ↗</a>` : ''}
             </article>`;
         }).join('');
       }
+
       if (data.update) {
         const update = data.update;
         document.getElementById('updateBox').innerHTML = `
           ${update.title ? `<h3 style="margin-top:12px">${escapeText(update.title)}</h3>` : ''}
+          ${update.status ? `<span class="status ${statusClass(update.status)}">${escapeText(update.status)}</span>` : ''}
           <p>${escapeText(update.description || 'Подробности скоро появятся.')}</p>
           ${update.date ? `<small style="color:#8eafc0">${escapeText(update.date)}</small>` : ''}`;
       }
+
       const news = Array.isArray(data.news) ? data.news : [];
-      
       document.getElementById('newsList').innerHTML = news.length
         ? news.map(item => {
             const images = Array.isArray(item.images) ? item.images : [];
-      
             const imageHtml = images.map(src => {
               const url = String(src || '');
-              const safeUrl = /^(https:\/\/|\/|\.\/|\.\.\/|assets\/)/i.test(url)
-                ? url
-                : '';
-      
+              const safeUrl = /^(https:\/\/|\/|\.\/|\.\.\/|assets\/)/i.test(url) ? url : '';
               return safeUrl
-                ? `<img class="news-image"
-                        src="${escapeText(safeUrl)}"
-                        alt="${escapeText(item.title || 'Изображение новости')}"
-                        loading="lazy">`
+                ? `<img class="news-image" src="${escapeText(safeUrl)}"
+                        alt="${escapeText(item.title || 'Изображение новости')}" loading="lazy">`
                 : '';
             }).join('');
-      
+
             return `<article class="news">
               <time>${escapeText(item.date || '')}</time>
               <h3>${escapeText(item.title || 'Новость')}</h3>
@@ -914,6 +634,7 @@
           }).join('')
         : '<p class="empty">Новостей пока нет.</p>';
     }
+
     window.__siteDataReady = fetch(DATA_URL, { cache: 'no-store' })
       .then(response => {
         if (!response.ok) throw new Error('Файл данных пока не опубликован');
@@ -924,924 +645,867 @@
   </script>
 
   <script>
-(() => {
-  const canvas = document.getElementById('kamushek-bg');
-  const mascotCanvas = document.getElementById('kamushek-mascot-layer');
-  const mascotCtx = mascotCanvas.getContext('2d');
-  let resolveCanvasReady = null;
-  window.__canvasReady = new Promise(resolve => { resolveCanvasReady = resolve; });
-  let ctx = canvas.getContext('2d');
-  let backgroundCanvas = null;
-  let backgroundCtx = null;
-  let reefCanvas = null;
-  let reefCtx = null;
-  let reefCacheTime = -Infinity;
-  const REEF_CACHE_INTERVAL = 100; // Кораллы слегка шевелятся, поэтому обновляем слой 10 раз в секунду.
+  (() => {
+    /* =========================================================
+       КАНВАС-СЦЕНА И МАСКОТ
+       ========================================================= */
+    const canvas = document.getElementById('kamushek-bg');
+    const mascotCanvas = document.getElementById('kamushek-mascot-layer');
+    const mascotCtx = mascotCanvas.getContext('2d');
 
-  let width = 0;
-  let height = 0;
-  // Запоминаем исходный DPR, чтобы компенсировать уменьшение толщины
-  // стеблей при browser zoom и pinch-zoom.
-  const initialDevicePixelRatio = window.devicePixelRatio || 1;
-  let dpr = Math.min(initialDevicePixelRatio, window.innerWidth < 700 ? 1.25 : 1.6);
-  let time = 0;
-  let lastFrame = 0;
-  let lastTextCheck = 0;
-  let frameStep = 1;
+    let resolveCanvasReady = null;
+    window.__canvasReady = new Promise(resolve => { resolveCanvasReady = resolve; });
 
-  // Фоновый canvas обновляется на каждом requestAnimationFrame без лимита FPS.
-  // Движение рассчитывается по фактическому времени между кадрами.
+    const ctx = canvas.getContext('2d');
+    let reefCanvas = null;
+    let reefCtx = null;
+    let reefCacheTime = -Infinity;
+    const REEF_CACHE_INTERVAL = 100; // 10 раз в секунду
 
-  // Проверяем яркость фона под основными надписями, а не всего экрана.
-  const adaptiveText = [...document.querySelectorAll(
-    'nav a, .hero h1, .hero p, .section-head h2, .section-head p, footer'
-  )];
+    let width = 0;
+    let height = 0;
+    const initialDevicePixelRatio = window.devicePixelRatio || 1;
+    let dpr = Math.min(initialDevicePixelRatio, window.innerWidth < 700 ? 1.25 : 1.6);
+    let time = 0;
+    let lastFrame = 0;
+    let lastTextCheck = 0;
+    let frameStep = 1;
+    let rafId = null;
+    let running = true;
 
-  function updateAdaptiveText(now) {
-    if (now - lastTextCheck < 240) return;
-    lastTextCheck = now;
-    adaptiveText.forEach(el => {
-      const rect = el.getBoundingClientRect();
-      const x = Math.max(0, Math.min(width - 1, rect.left + rect.width * 0.5));
-      const y = Math.max(0, Math.min(height - 1, rect.top + rect.height * 0.5));
-      if (!rect.width || !rect.height || rect.bottom < 0 || rect.top > height) return;
+    // Элементы, цвет которых адаптируется под яркость фона.
+    const adaptiveText = [...document.querySelectorAll(
+      'nav a, .hero h1, .hero p, .section-head h2, .section-head p, footer'
+    )];
+
+    function updateAdaptiveText(now) {
+      if (now - lastTextCheck < 240) return;
+      lastTextCheck = now;
+      adaptiveText.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (!rect.width || !rect.height || rect.bottom < 0 || rect.top > height) return;
+        const x = Math.max(0, Math.min(width - 1, rect.left + rect.width * 0.5));
+        const y = Math.max(0, Math.min(height - 1, rect.top + rect.height * 0.5));
+        try {
+          const pixel = ctx.getImageData(Math.round(x * dpr), Math.round(y * dpr), 1, 1).data;
+          const luminance = (pixel[0] * 0.2126 + pixel[1] * 0.7152 + pixel[2] * 0.0722);
+          const lightBackground = luminance > 158;
+          el.style.color = lightBackground ? '#075b9a' : '#f0faff';
+          el.style.setProperty('--adaptive-stroke', lightBackground
+            ? 'rgba(255,255,255,.92)'
+            : 'rgba(39,184,225,.88)');
+          el.style.setProperty('--adaptive-glow', lightBackground
+            ? 'rgba(255,255,255,.58)'
+            : 'rgba(0,12,30,.62)');
+        } catch (_) {}
+      });
+    }
+
+    let mouseX = 0;
+    let mouseY = 0;
+    let targetMouseX = 0;
+    let targetMouseY = 0;
+
+    let mascotReady = false;
+    const mascot = {
+      x: 0,
+      y: 0,
+      radius: 58,
+      happyTimer: 0,
+      pokeScale: 1,
+      pokeVel: 0,
+      happyCombo: 0,
+      hovered: false,
+    };
+
+    /* =========================================================
+       ЗВУК
+       ========================================================= */
+    let audioCtx = null;
+    const happySoundVariants = Array.from({ length: 64 }, () => ({
+      first: 490 + Math.random() * 190,
+      second: 650 + Math.random() * 230
+    }));
+    let happySoundVariantIndex = 0;
+    let openingSoundPlayed = false;
+    let openingSoundPending = false;
+    let openingSoundAttemptId = 0;
+
+    async function playHappySound(combo, isStillCurrent = () => true, singleTone = false) {
       try {
-        const pixel = ctx.getImageData(Math.round(x * dpr), Math.round(y * dpr), 1, 1).data;
-        const luminance = (pixel[0] * 0.2126 + pixel[1] * 0.7152 + pixel[2] * 0.0722);
-        const lightBackground = luminance > 158;
-        el.style.color = lightBackground ? '#075b9a' : '#f0faff';
-        el.style.setProperty('--adaptive-stroke', lightBackground
-          ? 'rgba(255,255,255,.92)'
-          : 'rgba(39,184,225,.88)');
-        el.style.setProperty('--adaptive-glow', lightBackground
-          ? 'rgba(255,255,255,.58)'
-          : 'rgba(0,12,30,.62)');
-      } catch (_) {}
-    });
-  }
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') await audioCtx.resume();
+        if (!isStillCurrent() || audioCtx.state !== 'running') return false;
 
-  let mouseX = 0;
-  let mouseY = 0;
-  let targetMouseX = 0;
-  let targetMouseY = 0;
+        const now = audioCtx.currentTime;
+        const soundVariant = happySoundVariants[happySoundVariantIndex % happySoundVariants.length];
+        happySoundVariantIndex++;
+        const comboShift = Math.min(combo - 1, 4) * 5;
+        const notes = singleTone
+          ? [{ freq: soundVariant.first + comboShift, start: 0, duration: 0.28, volume: 0.105 }]
+          : [
+              { freq: soundVariant.first + comboShift, start: 0, duration: 0.24, volume: 0.105 },
+              { freq: soundVariant.second + comboShift, start: 0.085, duration: 0.30, volume: 0.075 }
+            ];
 
-  // Состояние довольного персонажа
-  let mascotReady = false;
-  const mascot = {
-    x: 0,
-    y: 0,
-    radius: 58,
-    happyTimer: 0,      // Таймер радости после тычка
-    pokeScale: 1,       // Пружинистый подпрыг при клике
-    pokeVel: 0,
-    happyCombo: 0,      // Серия кликов (чем больше, тем веселее!)
-    hovered: false,
-  };
+        notes.forEach(note => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const filter = audioCtx.createBiquadFilter();
 
-  // Генератор веселого-милого подводного звука через Web Audio API
-  let audioCtx = null;
-  // Частоты всех вариантов звука выбираются один раз при загрузке страницы.
-  const happySoundVariants = Array.from({ length: 64 }, () => ({
-    first: 490 + Math.random() * 190,
-    second: 650 + Math.random() * 230
-  }));
-  let happySoundVariantIndex = 0;
-  let openingSoundPlayed = false;
-  let openingSoundPending = false;
-  let openingSoundAttemptId = 0;
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(note.freq, now + note.start);
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(1800, now + note.start);
 
-  async function playHappySound(combo, isStillCurrent = () => true, singleTone = false) {
-    try {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          gain.gain.setValueAtTime(0.0001, now + note.start);
+          gain.gain.linearRampToValueAtTime(note.volume, now + note.start + 0.018);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + note.start + note.duration);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.onended = () => {
+            try { osc.disconnect(); filter.disconnect(); gain.disconnect(); } catch (_) {}
+          };
+          osc.start(now + note.start);
+          osc.stop(now + note.start + note.duration + 0.02);
+        });
+        return true;
+      } catch (e) {
+        return false;
       }
-      // Вызываем resume непосредственно из пользовательского pointerdown,
-      // а ноты создаём только после фактического запуска контекста.
-      if (audioCtx.state === 'suspended') await audioCtx.resume();
-      // A newer gesture may have replaced an autoplay attempt while resume() was pending.
-      if (!isStillCurrent() || audioCtx.state !== 'running') return false;
-
-      const now = audioCtx.currentTime;
-      const soundVariant = happySoundVariants[happySoundVariantIndex % happySoundVariants.length];
-      happySoundVariantIndex++;
-      const comboShift = Math.min(combo - 1, 4) * 5;
-      const notes = singleTone
-        ? [{ freq: soundVariant.first + comboShift, start: 0, duration: 0.28, volume: 0.105 }]
-        : [
-            { freq: soundVariant.first + comboShift, start: 0, duration: 0.24, volume: 0.105 },
-            { freq: soundVariant.second + comboShift, start: 0.085, duration: 0.30, volume: 0.075 }
-          ];
-
-      notes.forEach(note => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        const filter = audioCtx.createBiquadFilter();
-
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(note.freq, now + note.start);
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(1800, now + note.start);
-
-        gain.gain.setValueAtTime(0.0001, now + note.start);
-        gain.gain.linearRampToValueAtTime(note.volume, now + note.start + 0.018);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + note.start + note.duration);
-
-        osc.connect(filter);
-        filter.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.onended = () => {
-          try { osc.disconnect(); filter.disconnect(); gain.disconnect(); } catch (_) {}
-        };
-        osc.start(now + note.start);
-        osc.stop(now + note.start + note.duration + 0.02);
-      });
-      return true;
-    } catch (e) {
-      // Автовоспроизведение может быть запрещено браузером до первого касания.
-      return false;
-    }
-  }
-
-  // Один приветственный звук: пробуем autoplay при загрузке, а если браузер
-  // блокирует его — запускаем при первом касании. Повторные попытки не дублируют звук.
-  async function tryOpeningSound(fromUserGesture = false) {
-    if (openingSoundPlayed) return false;
-
-    // Если загрузочный resume() ещё не завершился, пользовательский жест
-    // заменяет эту попытку. Старый запрос не сможет запланировать второй звук.
-    if (openingSoundPending && !fromUserGesture) return false;
-    if (openingSoundPending && fromUserGesture) openingSoundAttemptId++;
-
-    openingSoundPending = true;
-    const attemptId = ++openingSoundAttemptId;
-    const played = await playHappySound(1, () => attemptId === openingSoundAttemptId, true);
-    if (attemptId !== openingSoundAttemptId) return false;
-
-    openingSoundPending = false;
-    if (played) openingSoundPlayed = true;
-    return played;
-  }
-
-  window.addEventListener('load', () => {
-    tryOpeningSound(false);
-  }, { once: true });
-
-  // Любое первое касание может только разблокировать AudioContext.
-  // Оно не должно запускать звук маскота: звук реакции звучит только
-  // при попадании непосредственно по персонажу.
-  window.addEventListener('pointerdown', (e) => {
-    // Отменяем незавершённую попытку autoplay, чтобы она не прозвучала
-    // с задержкой после случайного касания страницы.
-    openingSoundAttemptId++;
-    openingSoundPending = false;
-    const dx = e.clientX - mascot.x;
-    const dy = e.clientY - mascot.y;
-    const isMascotTap = mascotReady && Math.hypot(dx, dy) <= mascot.radius * 1.2;
-    if (!isMascotTap) {
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-      } catch (_) {}
-    }
-  }, { capture: true, passive: true });
-
-  // Pointer Events работают и с мышью, и с сенсорным экраном, в отличие от mousemove.
-  window.addEventListener('pointermove', (e) => {
-    targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-    targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
-
-    const dx = e.clientX - mascot.x;
-    const dy = e.clientY - mascot.y;
-    mascot.hovered = mascotReady && e.pointerType !== 'touch' && Math.hypot(dx, dy) <= mascot.radius * 1.15;
-    if (e.pointerType !== 'touch') {
-      document.body.style.cursor = mascot.hovered ? 'pointer' : 'default';
-    }
-  }, { passive: true });
-
-  window.addEventListener('pointerleave', (e) => {
-    if (e.pointerType !== 'touch') {
-      mascot.hovered = false;
-      document.body.style.cursor = 'default';
-    }
-    targetMouseX = 0;
-    targetMouseY = 0;
-  }, { passive: true });
-
-  window.addEventListener('pointerdown', (e) => {
-    if (!mascotReady) return;
-    const dx = e.clientX - mascot.x;
-    const dy = e.clientY - mascot.y;
-    if (Math.hypot(dx, dy) <= mascot.radius * 1.2) {
-      // Не даём мобильному браузеру запускать выделение текста/страницы при нажатии на маскота.
-      e.preventDefault();
-      mascot.happyCombo = mascot.happyTimer > 0 ? mascot.happyCombo + 1 : 1;
-      mascot.happyTimer = 2.5;
-      mascot.pokeScale = 1.22; // Радостно подпрыгивает и вытягивается
-      mascot.pokeVel = -0.18;
-
-      playHappySound(mascot.happyCombo);
-
-    }
-  });
-
-  // Canvas маскота прозрачный для hit-testing, поэтому браузер может считать,
-  // что нажатие пришлось на кнопку под ним. Перехватываем итоговый click по
-  // координатам персонажа, чтобы он реагировал сам, а кнопка не активировалась.
-  window.addEventListener('click', (e) => {
-    if (!mascotReady) return;
-    const dx = e.clientX - mascot.x;
-    const dy = e.clientY - mascot.y;
-    if (Math.hypot(dx, dy) <= mascot.radius * 1.2) {
-      e.preventDefault();
-      e.stopPropagation();
-      e.stopImmediatePropagation();
-    }
-  }, true);
-
-  window.addEventListener('contextmenu', (e) => {
-    if (!mascotReady) return;
-    const dx = e.clientX - mascot.x;
-    const dy = e.clientY - mascot.y;
-    if (Math.hypot(dx, dy) <= mascot.radius * 1.2) e.preventDefault();
-  });
-
-  const bubbles = [];
-  const fishes = [];
-  const rays = [];
-  const sandDetails = [];
-  const seaweeds = [];
-function seededRandom(seed) {
-    const x = Math.sin(seed * 91.3458) * 47453.5453;
-    return x - Math.floor(x);
-  }
-
-  function resize() {
-    width = window.innerWidth;
-    height = window.innerHeight;
-    // Ограничиваем внутреннее разрешение Canvas: это особенно важно на планшетах.
-    dpr = Math.min(window.devicePixelRatio || 1, 1);
-    canvas.width = Math.max(1, Math.round(width * dpr));
-    canvas.height = Math.max(1, Math.round(height * dpr));
-    mascotCanvas.width = Math.max(1, Math.round(width * dpr));
-    mascotCanvas.height = Math.max(1, Math.round(height * dpr));
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    mascotCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    initElements();
-  }
-
-  function initElements() {
-    bubbles.length = 0;
-    fishes.length = 0;
-    rays.length = 0;
-    sandDetails.length = 0;
-    seaweeds.length = 0;
-
-    // Немного больше пузырьков, равномерно распределённых по ширине.
-    // Их параметры задаются один раз при загрузке/изменении размера экрана.
-    const bubbleCount = 6;
-    for (let i = 0; i < bubbleCount; i++) {
-      const x = width * (0.10 + (i / (bubbleCount - 1)) * 0.80);
-      bubbles.push({
-        x,
-        y: height * (0.14 + seededRandom(2300 + i) * 0.68),
-        r: 3.5 + (i % 3) * 1.35,
-        speed: 0.15 + (i % 3) * 0.035,
-        wobble: 0.18,
-        phase: i * 1.37,
-        respawnX: x
-      });
     }
 
-    for (let i = 0; i < 2; i++) {
-      fishes.push({
-        x: width * (0.28 + i * 0.42),
-        y: height * (0.40 + i * 0.16),
-        size: 9,
-        speed: 0.16 + i * 0.04
-      });
+    async function tryOpeningSound(fromUserGesture = false) {
+      if (openingSoundPlayed) return false;
+      if (openingSoundPending && !fromUserGesture) return false;
+      if (openingSoundPending && fromUserGesture) openingSoundAttemptId++;
+
+      openingSoundPending = true;
+      const attemptId = ++openingSoundAttemptId;
+      const played = await playHappySound(1, () => attemptId === openingSoundAttemptId, true);
+      if (attemptId !== openingSoundAttemptId) return false;
+
+      openingSoundPending = false;
+      if (played) openingSoundPlayed = true;
+      return played;
     }
 
-    // Ровно пять крупных песчинок, равномерно распределённых по ширине.
-    // Небольшое смещение по высоте и размеру сохраняет естественный вид.
-    for (let i = 0; i < 5; i++) {
-      sandDetails.push({
-        x: width * (0.10 + i * 0.20),
-        y: height * (0.905 + (i % 2) * 0.025),
-        r: 4.5 + (i % 3) * 1.5,
-        alpha: 0.48,
-        shade: [0.18, 0.43, 0.72, 0.56, 0.29][i]
-      });
+    window.addEventListener('load', () => {
+      tryOpeningSound(false);
+    }, { once: true });
+
+    window.addEventListener('pointerdown', (e) => {
+      openingSoundAttemptId++;
+      openingSoundPending = false;
+      const dx = e.clientX - mascot.x;
+      const dy = e.clientY - mascot.y;
+      const isMascotTap = mascotReady && Math.hypot(dx, dy) <= mascot.radius * 1.2;
+      if (!isMascotTap) {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        } catch (_) {}
+      }
+    }, { capture: true, passive: true });
+
+    /* =========================================================
+       ВВОД
+       ========================================================= */
+    window.addEventListener('pointermove', (e) => {
+      targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+      targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+
+      const dx = e.clientX - mascot.x;
+      const dy = e.clientY - mascot.y;
+      mascot.hovered = mascotReady && e.pointerType !== 'touch' && Math.hypot(dx, dy) <= mascot.radius * 1.15;
+      if (e.pointerType !== 'touch') {
+        document.body.style.cursor = mascot.hovered ? 'pointer' : 'default';
+      }
+    }, { passive: true });
+
+    window.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'touch') {
+        mascot.hovered = false;
+        document.body.style.cursor = 'default';
+      }
+      targetMouseX = 0;
+      targetMouseY = 0;
+    }, { passive: true });
+
+    window.addEventListener('pointerdown', (e) => {
+      if (!mascotReady) return;
+      const dx = e.clientX - mascot.x;
+      const dy = e.clientY - mascot.y;
+      if (Math.hypot(dx, dy) <= mascot.radius * 1.2) {
+        e.preventDefault();
+        mascot.happyCombo = mascot.happyTimer > 0 ? mascot.happyCombo + 1 : 1;
+        mascot.happyTimer = 2.5;
+        mascot.pokeScale = 1.22;
+        mascot.pokeVel = -0.18;
+        playHappySound(mascot.happyCombo);
+      }
+    });
+
+    // Перехват клика по маскоту, чтобы кнопки под ним не срабатывали.
+    window.addEventListener('click', (e) => {
+      if (!mascotReady) return;
+      const dx = e.clientX - mascot.x;
+      const dy = e.clientY - mascot.y;
+      if (Math.hypot(dx, dy) <= mascot.radius * 1.2) {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+      }
+    }, true);
+
+    window.addEventListener('contextmenu', (e) => {
+      if (!mascotReady) return;
+      const dx = e.clientX - mascot.x;
+      const dy = e.clientY - mascot.y;
+      if (Math.hypot(dx, dy) <= mascot.radius * 1.2) e.preventDefault();
+    });
+
+    /* =========================================================
+       СЦЕНА
+       ========================================================= */
+    const bubbles = [];
+    const fishes = [];
+    const sandDetails = [];
+    const seaweeds = [];
+
+    function seededRandom(seed) {
+      const x = Math.sin(seed * 91.3458) * 47453.5453;
+      return x - Math.floor(x);
     }
 
-    // Четыре небольшие группы из пар плавных стеблей — без лишних листьев.
-    // Форма напоминает скобки: стебли изгибаются в разные стороны.
-    const seaweedGroups = [0.12, 0.37, 0.66, 0.88];
-    for (let i = 0; i < seaweedGroups.length; i++) {
-      for (let j = 0; j < 2; j++) {
-        const seed = 1701 + i * 29 + j * 13;
-        seaweeds.push({
-          rootX: width * seaweedGroups[i] + (j === 0 ? -1 : 1) * Math.max(5, width * 0.009),
-          // Высокие стебли: примерно 40–54% высоты экрана.
-          length: height * (0.40 + seededRandom(seed) * 0.14),
-          bend: (j === 0 ? -1 : 1) * width * (0.018 + seededRandom(seed + 1) * 0.017),
-          // Базовая толщина дополнительно компенсируется при изменении масштаба.
-          thickness: 10 + seededRandom(seed + 2) * 3.5,
-          shade: (i + j) % 3,
-          phase: seededRandom(seed + 3) * Math.PI * 2,
-          sway: Math.max(4, width * 0.010)
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 1);
+      canvas.width = Math.max(1, Math.round(width * dpr));
+      canvas.height = Math.max(1, Math.round(height * dpr));
+      mascotCanvas.width = Math.max(1, Math.round(width * dpr));
+      mascotCanvas.height = Math.max(1, Math.round(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      mascotCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      initElements();
+    }
+
+    function initElements() {
+      bubbles.length = 0;
+      fishes.length = 0;
+      sandDetails.length = 0;
+      seaweeds.length = 0;
+
+      const bubbleCount = 6;
+      for (let i = 0; i < bubbleCount; i++) {
+        const x = width * (0.10 + (i / (bubbleCount - 1)) * 0.80);
+        bubbles.push({
+          x,
+          y: height * (0.14 + seededRandom(2300 + i) * 0.68),
+          r: 3.5 + (i % 3) * 1.35,
+          speed: 0.15 + (i % 3) * 0.035,
+          wobble: 0.18,
+          phase: i * 1.37,
+          respawnX: x
         });
       }
+
+      for (let i = 0; i < 2; i++) {
+        fishes.push({
+          x: width * (0.28 + i * 0.42),
+          y: height * (0.40 + i * 0.16),
+          size: 9,
+          speed: 0.16 + i * 0.04
+        });
+      }
+
+      for (let i = 0; i < 5; i++) {
+        sandDetails.push({
+          x: width * (0.10 + i * 0.20),
+          y: height * (0.905 + (i % 2) * 0.025),
+          r: 4.5 + (i % 3) * 1.5,
+          alpha: 0.48,
+          shade: [0.18, 0.43, 0.72, 0.56, 0.29][i]
+        });
+      }
+
+      const seaweedGroups = [0.12, 0.37, 0.66, 0.88];
+      for (let i = 0; i < seaweedGroups.length; i++) {
+        for (let j = 0; j < 2; j++) {
+          const seed = 1701 + i * 29 + j * 13;
+          seaweeds.push({
+            rootX: width * seaweedGroups[i] + (j === 0 ? -1 : 1) * Math.max(5, width * 0.009),
+            length: height * (0.40 + seededRandom(seed) * 0.14),
+            bend: (j === 0 ? -1 : 1) * width * (0.018 + seededRandom(seed + 1) * 0.017),
+            thickness: 10 + seededRandom(seed + 2) * 3.5,
+            shade: (i + j) % 3,
+            phase: seededRandom(seed + 3) * Math.PI * 2,
+            sway: Math.max(4, width * 0.010)
+          });
+        }
+      }
     }
-  }
 
-  function drawSurface(t) {
-    // Поверхность без множества движущихся бликов и овалов.
-    ctx.fillStyle = 'rgba(195, 247, 255, 0.18)';
-    ctx.fillRect(0, 0, width, Math.max(2, height * 0.012));
-  }
+    function drawSurface() {
+      ctx.fillStyle = 'rgba(195, 247, 255, 0.18)';
+      ctx.fillRect(0, 0, width, Math.max(2, height * 0.012));
+    }
 
-  function drawRays(t) {
-    // Лучи отключены: они создавали несколько градиентов на каждом кадре.
-  }
-
-  function drawBubble(b) {
-    // Простая окружность вместо радиальных градиентов и дополнительных бликов.
-    ctx.beginPath();
-    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(210, 250, 255, 0.55)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-  }
-
-  function drawCrystals(x, y, size) {
-    ctx.save();
-    ctx.translate(x, y);
-    const shards = [
-      { angle: -0.32, h: size * 0.78, w: size * 0.22 },
-      { angle: 0.06, h: size * 1.1, w: size * 0.28 },
-      { angle: 0.38, h: size * 0.68, w: size * 0.2 }
-    ];
-    shards.forEach(s => {
-      ctx.save();
-      ctx.rotate(s.angle);
+    function drawBubble(b) {
       ctx.beginPath();
-      ctx.moveTo(-s.w / 2, 0);
-      ctx.lineTo(-s.w / 2, -s.h * 0.72);
-      ctx.lineTo(0, -s.h);
-      ctx.lineTo(s.w / 2, -s.h * 0.72);
-      ctx.lineTo(s.w / 2, 0);
-      ctx.closePath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(210, 250, 255, 0.55)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
 
-      const g = ctx.createLinearGradient(0, 0, 0, -s.h);
-      g.addColorStop(0, 'rgba(35, 105, 185, 0.8)');
-      g.addColorStop(0.65, '#9ce4ff');
-      g.addColorStop(1, '#ffffff');
-      ctx.fillStyle = g;
-      ctx.fill();
-      ctx.restore();
-    });
-    ctx.restore();
-  }
+    /* ---- Маскот ---- */
+    function drawRedFluffyMascot(cx, cy, t) {
+      const isHappy = mascot.happyTimer > 0 || mascot.hovered;
 
-  // Довольный пушистый красный зверек, которому очень нравится внимание!
-  function drawRedFluffyMascot(cx, cy, t) {
-    const isHappy = mascot.happyTimer > 0 || mascot.hovered;
+      mascot.pokeVel += (1 - mascot.pokeScale) * 0.20;
+      mascot.pokeVel *= 0.75;
+      mascot.pokeScale += mascot.pokeVel;
 
-    // Пружинистый подпрыг при клике
-    mascot.pokeVel += (1 - mascot.pokeScale) * 0.20;
-    mascot.pokeVel *= 0.75;
-    mascot.pokeScale += mascot.pokeVel;
+      const hopY = mascot.happyTimer > 0 ? -Math.abs(Math.sin(t * 14)) * 11 : Math.sin(t * 2.2) * 2;
+      const swayAngle = mascot.happyTimer > 0 ? Math.sin(t * 14) * 0.10 : Math.sin(t * 2.0) * 0.03;
 
-    // Радостное покачивание из стороны в сторону и легкий прыжок
-    const hopY = mascot.happyTimer > 0 ? -Math.abs(Math.sin(t * 14)) * 11 : Math.sin(t * 2.2) * 2;
-    const swayAngle = mascot.happyTimer > 0 ? Math.sin(t * 14) * 0.10 : Math.sin(t * 2.0) * 0.03;
+      mascot.x = cx;
+      mascot.y = cy - 10 + hopY;
+      mascotReady = true;
 
-    mascot.x = cx;
-    mascot.y = cy - 10 + hopY;
-    mascotReady = true;
+      mascotCtx.save();
+      mascotCtx.translate(cx, cy + hopY);
+      mascotCtx.rotate(swayAngle);
 
-    ctx.save();
-    ctx.translate(cx, cy + hopY);
-    ctx.rotate(swayAngle);
+      const sx = 2 - mascot.pokeScale;
+      const sy = mascot.pokeScale;
+      mascotCtx.scale(sx, sy);
 
-    const sx = 2 - mascot.pokeScale;
-    const sy = mascot.pokeScale;
-    ctx.scale(sx, sy);
+      // Тень
+      mascotCtx.beginPath();
+      mascotCtx.ellipse(0, 32 - hopY * 0.4, 46, 11, 0, 0, Math.PI * 2);
+      mascotCtx.fillStyle = 'rgba(2, 12, 34, 0.55)';
+      mascotCtx.fill();
 
-    // Тень на дне
-    ctx.beginPath();
-    ctx.ellipse(0, 32 - hopY * 0.4, 46, 11, 0, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(2, 12, 34, 0.55)';
-    ctx.fill();
+      // Лапки-ступни
+      mascotCtx.fillStyle = '#993b3b';
+      mascotCtx.strokeStyle = '#631d1d';
+      mascotCtx.lineWidth = 2;
+      mascotCtx.beginPath();
+      mascotCtx.ellipse(-18, 28, 15, 9, -0.15, 0, Math.PI * 2);
+      mascotCtx.fill(); mascotCtx.stroke();
+      mascotCtx.beginPath();
+      mascotCtx.ellipse(18, 28, 15, 9, 0.15, 0, Math.PI * 2);
+      mascotCtx.fill(); mascotCtx.stroke();
 
-    // Лапки-ступни
-    ctx.fillStyle = '#993b3b';
-    ctx.strokeStyle = '#631d1d';
-    ctx.lineWidth = 2;
+      const earWiggle = mascot.happyTimer > 0 ? Math.sin(t * 18) * 0.14 : Math.sin(t * 2.5) * 0.05;
+      const earMainColor = '#ff3b3b';
+      const earInnerColor = '#ff9999';
+      const outlineColor = '#b80000';
 
-    ctx.beginPath();
-    ctx.ellipse(-18, 28, 15, 9, -0.15, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
+      // Левое ухо
+      mascotCtx.save();
+      mascotCtx.translate(-14, -36);
+      mascotCtx.rotate(-0.22 - earWiggle);
+      mascotCtx.beginPath();
+      mascotCtx.moveTo(0, 8);
+      mascotCtx.bezierCurveTo(-18, -28, -46, -24, -44, 14);
+      mascotCtx.bezierCurveTo(-30, -2, -12, 2, 0, 14);
+      mascotCtx.closePath();
+      mascotCtx.fillStyle = earMainColor;
+      mascotCtx.fill();
+      mascotCtx.lineWidth = 2.4;
+      mascotCtx.strokeStyle = outlineColor;
+      mascotCtx.stroke();
+      mascotCtx.beginPath();
+      mascotCtx.moveTo(-4, 6);
+      mascotCtx.bezierCurveTo(-18, -20, -38, -16, -38, 6);
+      mascotCtx.bezierCurveTo(-26, -3, -13, 0, -4, 9);
+      mascotCtx.closePath();
+      mascotCtx.fillStyle = earInnerColor;
+      mascotCtx.fill();
+      mascotCtx.restore();
 
-    ctx.beginPath();
-    ctx.ellipse(18, 28, 15, 9, 0.15, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
+      // Правое ухо
+      mascotCtx.save();
+      mascotCtx.translate(14, -36);
+      mascotCtx.rotate(0.22 + earWiggle);
+      mascotCtx.beginPath();
+      mascotCtx.moveTo(0, 8);
+      mascotCtx.bezierCurveTo(18, -28, 46, -24, 44, 14);
+      mascotCtx.bezierCurveTo(30, -2, 12, 2, 0, 14);
+      mascotCtx.closePath();
+      mascotCtx.fillStyle = earMainColor;
+      mascotCtx.fill();
+      mascotCtx.lineWidth = 2.4;
+      mascotCtx.strokeStyle = outlineColor;
+      mascotCtx.stroke();
+      mascotCtx.beginPath();
+      mascotCtx.moveTo(4, 6);
+      mascotCtx.bezierCurveTo(18, -20, 38, -16, 38, 6);
+      mascotCtx.bezierCurveTo(26, -3, 13, 0, 4, 9);
+      mascotCtx.closePath();
+      mascotCtx.fillStyle = earInnerColor;
+      mascotCtx.fill();
+      mascotCtx.restore();
 
-    // Большие уши — радостно подрагивают
-    const earWiggle = mascot.happyTimer > 0 ? Math.sin(t * 18) * 0.14 : Math.sin(t * 2.5) * 0.05;
-    const earMainColor = '#ff3b3b';
-    const earInnerColor = '#ff9999';
-    const outlineColor = '#b80000';
+      // Тело
+      mascotCtx.save();
+      mascotCtx.beginPath();
+      mascotCtx.moveTo(-8, -40);
+      mascotCtx.quadraticCurveTo(-2, -52, 4, -43);
+      mascotCtx.quadraticCurveTo(10, -49, 13, -39);
+      mascotCtx.quadraticCurveTo(32, -35, 38, -16);
+      mascotCtx.lineTo(46, -12);
+      mascotCtx.lineTo(39, -4);
+      mascotCtx.lineTo(47, 5);
+      mascotCtx.lineTo(37, 13);
+      mascotCtx.lineTo(42, 21);
+      mascotCtx.quadraticCurveTo(20, 31, 0, 31);
+      mascotCtx.quadraticCurveTo(-20, 31, -42, 21);
+      mascotCtx.lineTo(-37, 13);
+      mascotCtx.lineTo(-47, 5);
+      mascotCtx.lineTo(-39, -4);
+      mascotCtx.lineTo(-46, -12);
+      mascotCtx.lineTo(-38, -16);
+      mascotCtx.quadraticCurveTo(-32, -35, -8, -40);
+      mascotCtx.closePath();
+      const bodyGrad = mascotCtx.createRadialGradient(-10, -18, 6, 0, 0, 48);
+      bodyGrad.addColorStop(0, '#f52a2a');
+      bodyGrad.addColorStop(0.6, '#f52a2a');
+      bodyGrad.addColorStop(1, '#b80d0d');
+      mascotCtx.fillStyle = bodyGrad;
+      mascotCtx.fill();
+      mascotCtx.lineWidth = 2.4;
+      mascotCtx.strokeStyle = outlineColor;
+      mascotCtx.stroke();
+      mascotCtx.beginPath();
+      mascotCtx.ellipse(0, 19, 24, 10, 0, 0, Math.PI * 2);
+      mascotCtx.fillStyle = 'rgba(255, 175, 175, 0.38)';
+      mascotCtx.fill();
+      mascotCtx.restore();
 
-    // Левое ухо
-    ctx.save();
-    ctx.translate(-14, -36);
-    ctx.rotate(-0.22 - earWiggle);
-    ctx.beginPath();
-    ctx.moveTo(0, 8);
-    ctx.bezierCurveTo(-18, -28, -46, -24, -44, 14);
-    ctx.bezierCurveTo(-30, -2, -12, 2, 0, 14);
-    ctx.closePath();
-    ctx.fillStyle = earMainColor;
-    ctx.fill();
-    ctx.lineWidth = 2.4;
-    ctx.strokeStyle = outlineColor;
-    ctx.stroke();
+      // Румянец
+      mascotCtx.fillStyle = isHappy ? 'rgba(255, 165, 200, 0.72)' : 'rgba(255, 150, 175, 0.35)';
+      mascotCtx.beginPath();
+      mascotCtx.ellipse(-24, 2, 6.5, 4, 0, 0, Math.PI * 2);
+      mascotCtx.ellipse(24, 2, 6.5, 4, 0, 0, Math.PI * 2);
+      mascotCtx.fill();
 
-    ctx.beginPath();
-    ctx.moveTo(-4, 6);
-    ctx.bezierCurveTo(-18, -20, -38, -16, -38, 6);
-    ctx.bezierCurveTo(-26, -3, -13, 0, -4, 9);
-    ctx.closePath();
-    ctx.fillStyle = earInnerColor;
-    ctx.fill();
-    ctx.restore();
+      if (mascot.happyTimer > 0) {
+        mascotCtx.strokeStyle = '#0f0505';
+        mascotCtx.lineWidth = 3.8;
+        mascotCtx.lineCap = 'round';
+        mascotCtx.lineJoin = 'round';
+        mascotCtx.beginPath();
+        mascotCtx.moveTo(-23, -5);
+        mascotCtx.quadraticCurveTo(-15, -16, -7, -5);
+        mascotCtx.stroke();
+        mascotCtx.beginPath();
+        mascotCtx.moveTo(8, -5);
+        mascotCtx.quadraticCurveTo(16, -16, 24, -5);
+        mascotCtx.stroke();
+      } else {
+        mascotCtx.fillStyle = '#0f0505';
+        mascotCtx.beginPath();
+        mascotCtx.ellipse(-15, -6, 8.5, 10.5, 0, 0, Math.PI * 2);
+        mascotCtx.ellipse(16, -6, 8.5, 10.5, 0, 0, Math.PI * 2);
+        mascotCtx.fill();
+        mascotCtx.fillStyle = '#ffffff';
+        mascotCtx.beginPath(); mascotCtx.arc(-18, -10, 3.2, 0, Math.PI * 2); mascotCtx.fill();
+        mascotCtx.beginPath(); mascotCtx.arc(-13, -5, 1.5, 0, Math.PI * 2); mascotCtx.fill();
+        mascotCtx.beginPath(); mascotCtx.arc(13, -10, 3.2, 0, Math.PI * 2); mascotCtx.fill();
+        mascotCtx.beginPath(); mascotCtx.arc(18, -5, 1.5, 0, Math.PI * 2); mascotCtx.fill();
+      }
 
-    // Правое ухо
-    ctx.save();
-    ctx.translate(14, -36);
-    ctx.rotate(0.22 + earWiggle);
-    ctx.beginPath();
-    ctx.moveTo(0, 8);
-    ctx.bezierCurveTo(18, -28, 46, -24, 44, 14);
-    ctx.bezierCurveTo(30, -2, 12, 2, 0, 14);
-    ctx.closePath();
-    ctx.fillStyle = earMainColor;
-    ctx.fill();
-    ctx.lineWidth = 2.4;
-    ctx.strokeStyle = outlineColor;
-    ctx.stroke();
+      // Улыбка
+      mascotCtx.beginPath();
+      mascotCtx.moveTo(-12, 8);
+      mascotCtx.lineTo(-9, 14);
+      mascotCtx.lineTo(0, 9);
+      mascotCtx.lineTo(9, 14);
+      mascotCtx.lineTo(12, 9);
+      mascotCtx.strokeStyle = '#0f0505';
+      mascotCtx.lineWidth = 2.4;
+      mascotCtx.lineCap = 'round';
+      mascotCtx.lineJoin = 'round';
+      mascotCtx.stroke();
 
-    ctx.beginPath();
-    ctx.moveTo(4, 6);
-    ctx.bezierCurveTo(18, -20, 38, -16, 38, 6);
-    ctx.bezierCurveTo(26, -3, 13, 0, 4, 9);
-    ctx.closePath();
-    ctx.fillStyle = earInnerColor;
-    ctx.fill();
-    ctx.restore();
+      const armWave = mascot.happyTimer > 0 ? 0 : Math.sin(t * 2.5) * 0.08;
 
-    // Пушистое круглое тельце
-    ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(-8, -40);
-    ctx.quadraticCurveTo(-2, -52, 4, -43);
-    ctx.quadraticCurveTo(10, -49, 13, -39);
-    ctx.quadraticCurveTo(32, -35, 38, -16);
-    ctx.lineTo(46, -12);
-    ctx.lineTo(39, -4);
-    ctx.lineTo(47, 5);
-    ctx.lineTo(37, 13);
-    ctx.lineTo(42, 21);
-    ctx.quadraticCurveTo(20, 31, 0, 31);
-    ctx.quadraticCurveTo(-20, 31, -42, 21);
-    ctx.lineTo(-37, 13);
-    ctx.lineTo(-47, 5);
-    ctx.lineTo(-39, -4);
-    ctx.lineTo(-46, -12);
-    ctx.lineTo(-38, -16);
-    ctx.quadraticCurveTo(-32, -35, -8, -40);
-    ctx.closePath();
+      function drawPaw(x, y, angle, mirrored, fill) {
+        mascotCtx.save();
+        mascotCtx.translate(x, y);
+        if (mirrored) mascotCtx.scale(-1, 1);
+        mascotCtx.rotate(angle);
+        mascotCtx.beginPath();
+        mascotCtx.ellipse(0, 0, 8, 12, 0.3, 0, Math.PI * 2);
+        mascotCtx.fillStyle = fill;
+        mascotCtx.fill();
+        mascotCtx.lineWidth = 2;
+        mascotCtx.strokeStyle = outlineColor;
+        mascotCtx.stroke();
+        mascotCtx.restore();
+      }
 
-    const bodyGrad = ctx.createRadialGradient(-10, -18, 6, 0, 0, 48);
-    bodyGrad.addColorStop(0, '#f52a2a');
-    bodyGrad.addColorStop(0.6, '#f52a2a');
-    bodyGrad.addColorStop(1, '#b80d0d');
-    ctx.fillStyle = bodyGrad;
-    ctx.fill();
-    ctx.lineWidth = 2.4;
-    ctx.strokeStyle = outlineColor;
-    ctx.stroke();
+      drawPaw(-31, 0, -0.3 + armWave, true, '#e02424');
 
-    ctx.beginPath();
-    ctx.ellipse(0, 19, 24, 10, 0, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255, 175, 175, 0.38)';
-    ctx.fill();
-    ctx.restore();
+      const petProgress = mascot.happyTimer > 0
+        ? Math.max(0, Math.min(1, (2.5 - mascot.happyTimer) / 0.28))
+        : 0;
+      const petEase = petProgress * petProgress * (3 - 2 * petProgress);
+      const pawX = 31 + (24 - 31) * petEase;
+      const pawY = 0 + (5 - 0) * petEase;
+      const pawAngle = -0.3 + (-0.85 + 0.3) * petEase;
+      drawPaw(pawX, pawY, pawAngle + armWave, false, '#e02424');
 
-    // --- ДОВОЛЬНОЕ / СЧАСТЛИВОЕ ВЫРАЖЕНИЕ ---
-    // Румянец на щечках
-    ctx.fillStyle = isHappy ? 'rgba(255, 165, 200, 0.72)' : 'rgba(255, 150, 175, 0.35)';
-    ctx.beginPath();
-    ctx.ellipse(-24, 2, 6.5, 4, 0, 0, Math.PI * 2);
-    ctx.ellipse(24, 2, 6.5, 4, 0, 0, Math.PI * 2);
-    ctx.fill();
+      mascotCtx.restore();
+    }
 
-    if (mascot.happyTimer > 0) {
-      // При поглаживании оба глаза закрываются одинаковыми дугами «^ ^».
-      ctx.strokeStyle = '#0f0505';
-      ctx.lineWidth = 3.8;
+    /* ---- Водоросли ---- */
+    function drawSeaweeds(baseH, t) {
+      const colors = ['#238b57', '#36a85f', '#176f50'];
+      ctx.save();
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
 
-      ctx.beginPath();
-      ctx.moveTo(-23, -5);
-      ctx.quadraticCurveTo(-15, -16, -7, -5);
-      ctx.stroke();
+      const currentDpr = window.devicePixelRatio || initialDevicePixelRatio;
+      const pageZoom = currentDpr / initialDevicePixelRatio;
+      const pinchZoom = window.visualViewport && window.visualViewport.scale
+        ? window.visualViewport.scale : 1;
+      const zoomFactor = Math.max(0.35, Math.min(3, pageZoom * pinchZoom));
+      const thicknessCompensation = 1 / zoomFactor;
 
-      ctx.beginPath();
-      ctx.moveTo(8, -5);
-      ctx.quadraticCurveTo(16, -16, 24, -5);
-      ctx.stroke();
-    } else {
-      // В обычном состоянии оба глаза круглые; только круглые блики, без белых углов.
-      ctx.fillStyle = '#0f0505';
-      ctx.beginPath();
-      ctx.ellipse(-15, -6, 8.5, 10.5, 0, 0, Math.PI * 2);
-      ctx.ellipse(16, -6, 8.5, 10.5, 0, 0, Math.PI * 2);
-      ctx.fill();
+      for (let i = 0; i < seaweeds.length; i++) {
+        const plant = seaweeds[i];
+        const sway = Math.sin(t * 0.85 + plant.phase) * plant.sway;
+        const x = plant.rootX;
+        const topY = baseH - plant.length;
+        const bend = plant.bend + sway;
 
-      // Каждый блик рисуется отдельным контуром: Canvas не соединяет их
-      // прямыми линиями, поэтому белые треугольники между глазами не появляются.
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(-18, -10, 3.2, 0, Math.PI * 2);
-      ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(x, baseH + 8);
+        ctx.bezierCurveTo(
+          x + bend * 0.15, baseH - plant.length * 0.28,
+          x + bend * 1.05, baseH - plant.length * 0.72,
+          x + bend * 0.72, topY
+        );
+        ctx.strokeStyle = colors[plant.shade];
+        ctx.lineWidth = plant.thickness * thicknessCompensation;
+        ctx.stroke();
 
-      ctx.beginPath();
-      ctx.arc(-13, -5, 1.5, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.arc(13, -10, 3.2, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.arc(18, -5, 1.5, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Неизменная улыбка
-    ctx.beginPath();
-    ctx.moveTo(-12, 8);
-    ctx.lineTo(-9, 14);
-    ctx.lineTo(0, 9);
-    ctx.lineTo(9, 14);
-    ctx.lineTo(12, 9);
-    ctx.strokeStyle = '#0f0505';
-    ctx.lineWidth = 2.4;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.stroke();
-
-    // В обычном состоянии лапки зеркально симметричны.
-    const armWave = mascot.happyTimer > 0 ? 0 : Math.sin(t * 2.5) * 0.08;
-
-    function drawPaw(x, y, angle, mirrored, fill) {
-      ctx.save();
-      ctx.translate(x, y);
-      if (mirrored) ctx.scale(-1, 1);
-      ctx.rotate(angle);
-      ctx.beginPath();
-      ctx.ellipse(0, 0, 8, 12, 0.3, 0, Math.PI * 2);
-      ctx.fillStyle = fill;
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = outlineColor;
-      ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x - 1.2, baseH - 2);
+        ctx.bezierCurveTo(
+          x + bend * 0.15 - 1.2, baseH - plant.length * 0.30,
+          x + bend * 1.05 - 1.2, baseH - plant.length * 0.72,
+          x + bend * 0.72 - 1.2, topY + 2
+        );
+        ctx.strokeStyle = 'rgba(177, 235, 151, 0.38)';
+        ctx.lineWidth = Math.max(2, plant.thickness * 0.22) * thicknessCompensation;
+        ctx.stroke();
+      }
       ctx.restore();
     }
 
-    // Левая лапка — зеркальное отражение правой в исходной позе.
-    drawPaw(-31, 0, -0.3 + armWave, true, '#e02424');
-
-    // При поглаживании правая лапка поднимается к щеке.
-    const petProgress = mascot.happyTimer > 0
-      ? Math.max(0, Math.min(1, (2.5 - mascot.happyTimer) / 0.28))
-      : 0;
-    const petEase = petProgress * petProgress * (3 - 2 * petProgress);
-    const pawX = 31 + (24 - 31) * petEase;
-    const pawY = 0 + (5 - 0) * petEase;
-    const pawAngle = -0.3 + (-0.85 + 0.3) * petEase;
-    drawPaw(pawX, pawY, pawAngle + armWave, false, '#e02424');
-
-    // Закрываем общий transform маскота
-    ctx.restore();
-
-  }
-
-  function drawSeaweeds(baseH, t) {
-    const colors = ['#238b57', '#36a85f', '#176f50'];
-    ctx.save();
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-
-    // При отдалении страницы CSS-пиксель становится меньше физически.
-    // Компенсируем масштаб только для толщины стеблей, не меняя их расположение.
-    const currentDpr = window.devicePixelRatio || initialDevicePixelRatio;
-    const pageZoom = currentDpr / initialDevicePixelRatio;
-    const pinchZoom = window.visualViewport && window.visualViewport.scale
-      ? window.visualViewport.scale
-      : 1;
-    const zoomFactor = Math.max(0.35, Math.min(3, pageZoom * pinchZoom));
-    const thicknessCompensation = 1 / zoomFactor;
-
-    for (let i = 0; i < seaweeds.length; i++) {
-      const plant = seaweeds[i];
-      // Медленное небольшое покачивание, без резких движений.
-      const sway = Math.sin(t * 0.85 + plant.phase) * plant.sway;
-      const x = plant.rootX;
-      const topY = baseH - plant.length;
-      const bend = plant.bend + sway;
+    /* ---- Дно ---- */
+    function drawSeabed(t) {
+      const baseH = height * 0.87;
+      drawSeaweeds(baseH, t);
 
       ctx.beginPath();
-      ctx.moveTo(x, baseH + 8);
-      ctx.bezierCurveTo(
-        x + bend * 0.15,
-        baseH - plant.length * 0.28,
-        x + bend * 1.05,
-        baseH - plant.length * 0.72,
-        x + bend * 0.72,
-        topY
-      );
-      ctx.strokeStyle = colors[plant.shade];
-      ctx.lineWidth = plant.thickness * thicknessCompensation;
-      ctx.stroke();
-
-      // Тонкий светлый блик подчёркивает нарисованный округлый стебель.
-      ctx.beginPath();
-      ctx.moveTo(x - 1.2, baseH - 2);
-      ctx.bezierCurveTo(
-        x + bend * 0.15 - 1.2,
-        baseH - plant.length * 0.30,
-        x + bend * 1.05 - 1.2,
-        baseH - plant.length * 0.72,
-        x + bend * 0.72 - 1.2,
-        topY + 2
-      );
-      ctx.strokeStyle = 'rgba(177, 235, 151, 0.38)';
-      ctx.lineWidth = Math.max(2, plant.thickness * 0.22) * thicknessCompensation;
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
-
-  function drawSeabed(t) {
-    const baseH = height * 0.87;
-
-    // Водоросли растут из дна; нижняя часть стеблей будет закрыта песком.
-    drawSeaweeds(baseH, t);
-
-    // Неровный естественный край песка вместо идеально прямой границы.
-    ctx.beginPath();
-    ctx.moveTo(0, baseH);
-    const step = Math.max(32, width / 12);
-    for (let x = 0; x <= width + step; x += step) {
-      const wobble = (seededRandom(Math.floor(x / step) + 701) - 0.5) * height * 0.012;
-      ctx.lineTo(Math.min(x, width), baseH + wobble);
-    }
-    ctx.lineTo(width, height);
-    ctx.lineTo(0, height);
-    ctx.closePath();
-    ctx.fillStyle = '#e5c477';
-    ctx.fill();
-
-    // Несколько мягких цветовых участков разбивают однотонную поверхность.
-    for (let i = 0; i < 5; i++) {
-      const patchX = seededRandom(i + 811) * width;
-      const patchY = baseH + height * (0.035 + seededRandom(i + 821) * 0.075);
-      ctx.globalAlpha = 0.085;
-      ctx.fillStyle = i % 2 ? '#fff0b5' : '#9a713c';
-      ctx.beginPath();
-      ctx.ellipse(patchX, patchY, width * (0.035 + seededRandom(i + 831) * 0.025), height * 0.012, 0, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-
-    // Неровная светлая кромка у воды.
-    ctx.strokeStyle = 'rgba(255, 231, 173, 0.82)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(0, baseH);
-    for (let x = 0; x <= width + step; x += step) {
-      const wobble = (seededRandom(Math.floor(x / step) + 701) - 0.5) * height * 0.012;
-      ctx.lineTo(Math.min(x, width), baseH + wobble);
-    }
-    ctx.stroke();
-
-    // Пять крупных песчинок вместо множества мелких точек.
-    for (let i = 0; i < sandDetails.length; i++) {
-      const grain = sandDetails[i];
-      ctx.globalAlpha = grain.alpha;
-      ctx.fillStyle = grain.shade < 0.34 ? '#fff4c9' : grain.shade < 0.68 ? '#9a713c' : '#f5d994';
-      ctx.beginPath();
-      ctx.arc(grain.x, grain.y, grain.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-
-  }
-
-  function drawReef(edgeX, bottomY, spanW, spanH, dir, t) {
-    ctx.save();
-    const peakY = bottomY - spanH;
-    const endX = edgeX - dir * spanW;
-
-    // Неровный силуэт скального рифа.
-    ctx.beginPath();
-    ctx.moveTo(edgeX, bottomY);
-    ctx.lineTo(edgeX, peakY + spanH * 0.12);
-    ctx.bezierCurveTo(
-      edgeX - dir * spanW * 0.12, peakY - spanH * 0.06,
-      edgeX - dir * spanW * 0.28, peakY + spanH * 0.18,
-      edgeX - dir * spanW * 0.4, peakY + spanH * 0.32
-    );
-    ctx.bezierCurveTo(
-      edgeX - dir * spanW * 0.62, peakY + spanH * 0.42,
-      edgeX - dir * spanW * 0.72, peakY + spanH * 0.78,
-      endX, bottomY
-    );
-    ctx.closePath();
-    const grad = ctx.createLinearGradient(0, peakY, 0, bottomY);
-    grad.addColorStop(0, '#456b70');
-    grad.addColorStop(0.38, '#234b59');
-    grad.addColorStop(1, '#102d3b');
-    ctx.fillStyle = grad;
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(143, 210, 194, .28)';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    // Каменные выступы и тёмные расщелины.
-    for (let i = 0; i < 5; i++) {
-      const p = (i + 1) / 6;
-      const rx = edgeX - dir * spanW * (0.12 + p * 0.72);
-      const ry = peakY + spanH * (0.28 + p * 0.58);
-      ctx.beginPath();
-      ctx.ellipse(rx, ry, spanW * (0.035 + (i % 2) * 0.012), spanH * 0.035, dir * 0.18, 0, Math.PI * 2);
-      ctx.fillStyle = i % 2 ? 'rgba(8, 34, 45, .34)' : 'rgba(150, 185, 157, .14)';
-      ctx.fill();
-    }
-
-    ctx.restore();
-  }
-
-  function rebuildReefCache(now) {
-    if (!reefCanvas) {
-      reefCanvas = document.createElement('canvas');
-      reefCtx = reefCanvas.getContext('2d');
-    }
-    const cacheWidth = Math.max(1, Math.round(width * dpr));
-    const cacheHeight = Math.max(1, Math.round(height * dpr));
-    // Не менять width/height при каждом обновлении: это сбрасывает canvas
-    // и заново выделяет большой буфер памяти до 10 раз в секунду.
-    if (reefCanvas.width !== cacheWidth) reefCanvas.width = cacheWidth;
-    if (reefCanvas.height !== cacheHeight) reefCanvas.height = cacheHeight;
-    reefCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    reefCtx.clearRect(0, 0, width, height);
-
-    // Камни требуют много операций Canvas. Рисуем их в отдельный
-    // слой и используем готовую картинку между обновлениями.
-    const previousCtx = ctx;
-    ctx = reefCtx;
-    drawReef(0, height, Math.min(width * 0.37, 440), height * 0.25, -1, now / 1000);
-    drawReef(width, height, Math.min(width * 0.39, 480), height * 0.28, 1, now / 1000);
-    ctx = previousCtx;
-    reefCacheTime = now;
-  }
-
-  function updateReefCache(timestamp) {
-    if (!reefCanvas || timestamp - reefCacheTime >= REEF_CACHE_INTERVAL) {
-      rebuildReefCache(timestamp);
-    }
-  }
-
-  function drawFish(f) {
-    ctx.save();
-    ctx.translate(f.x, f.y);
-    const s = f.size;
-
-    // Простая полностью белая силуэтная рыбка без деталей и движения плавников.
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath();
-    ctx.moveTo(-s * 0.58, 0);
-    ctx.lineTo(-s * 1.28, -s * 0.48);
-    ctx.lineTo(-s * 1.18, 0);
-    ctx.lineTo(-s * 1.28, s * 0.48);
-    ctx.lineTo(-s * 0.58, 0);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.ellipse(0, 0, s, s * 0.48, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function render(timestamp) {
-    if (document.hidden) return;
-    const delta = lastFrame ? Math.max(0, timestamp - lastFrame) : 16.67;
-    lastFrame = timestamp;
-    frameStep = delta / 16.67;
-    time += delta / 1000;
-    if (mascot.happyTimer > 0) {
-      mascot.happyTimer = Math.max(0, mascot.happyTimer - delta / 1000);
-    }
-
-    const smoothing = 1 - Math.pow(0.96, frameStep);
-    mouseX += (targetMouseX - mouseX) * smoothing;
-    mouseY += (targetMouseY - mouseY) * smoothing;
-
-    ctx.clearRect(0, 0, width, height);
-
-    // Ступенчатый градиент моря: крупные прямоугольные зоны
-    // с неровными интервалами и резкими переходами (Constant в Blender).
-    ctx.fillStyle = '#062b49';
-    ctx.fillRect(0, 0, width, height);
-    ctx.fillStyle = '#083653';
-    ctx.fillRect(0, height * 0.14, width, height * 0.19);
-    ctx.fillStyle = '#0a3f5e';
-    ctx.fillRect(0, height * 0.33, width, height * 0.08);
-    ctx.fillStyle = '#0b4565';
-    ctx.fillRect(0, height * 0.41, width, height * 0.27);
-    ctx.fillStyle = '#0e4d6e';
-    ctx.fillRect(0, height * 0.68, width, height * 0.07);
-    ctx.fillStyle = '#105477';
-    ctx.fillRect(0, height * 0.75, width, height * 0.18);
-
-    drawSurface(time);
-    drawRays(time);
-
-    fishes.forEach(f => {
-      f.x += f.speed * frameStep;
-      if (f.speed > 0 && f.x > width + 25) f.x = -25;
-      if (f.speed < 0 && f.x < -25) f.x = width + 25;
-      drawFish(f);
-    });
-
-    drawSeabed(time);
-
-    // Маскот рисуется отдельно поверх всего интерфейса.
-    mascotCtx.clearRect(0, 0, width, height);
-    const previousCtx = ctx;
-    ctx = mascotCtx;
-    const baseH = height * 0.87;
-    const mascotX = width * 0.64;
-    const mascotY = baseH + (height - baseH) * 0.32;
-    drawRedFluffyMascot(mascotX, mascotY, time);
-    ctx = previousCtx;
-
-    bubbles.forEach(b => {
-      b.y -= b.speed * frameStep;
-      b.x += Math.sin(time * 1.4 + b.phase) * b.wobble * 0.28;
-      if (b.y < -b.r * 2) {
-        b.y = height + b.r * 2;
-        b.x = b.respawnX;
+      ctx.moveTo(0, baseH);
+      const step = Math.max(32, width / 12);
+      for (let x = 0; x <= width + step; x += step) {
+        const wobble = (seededRandom(Math.floor(x / step) + 701) - 0.5) * height * 0.012;
+        ctx.lineTo(Math.min(x, width), baseH + wobble);
       }
-      drawBubble(b);
+      ctx.lineTo(width, height);
+      ctx.lineTo(0, height);
+      ctx.closePath();
+      ctx.fillStyle = '#e5c477';
+      ctx.fill();
+
+      for (let i = 0; i < 5; i++) {
+        const patchX = seededRandom(i + 811) * width;
+        const patchY = baseH + height * (0.035 + seededRandom(i + 821) * 0.075);
+        ctx.globalAlpha = 0.085;
+        ctx.fillStyle = i % 2 ? '#fff0b5' : '#9a713c';
+        ctx.beginPath();
+        ctx.ellipse(patchX, patchY, width * (0.035 + seededRandom(i + 831) * 0.025), height * 0.012, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      ctx.strokeStyle = 'rgba(255, 231, 173, 0.82)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, baseH);
+      for (let x = 0; x <= width + step; x += step) {
+        const wobble = (seededRandom(Math.floor(x / step) + 701) - 0.5) * height * 0.012;
+        ctx.lineTo(Math.min(x, width), baseH + wobble);
+      }
+      ctx.stroke();
+
+      for (let i = 0; i < sandDetails.length; i++) {
+        const grain = sandDetails[i];
+        ctx.globalAlpha = grain.alpha;
+        ctx.fillStyle = grain.shade < 0.34 ? '#fff4c9' : grain.shade < 0.68 ? '#9a713c' : '#f5d994';
+        ctx.beginPath();
+        ctx.arc(grain.x, grain.y, grain.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    /* ---- Рифы (кэш) ---- */
+    function drawReef(edgeX, bottomY, spanW, spanH, dir) {
+      ctx.save();
+      const peakY = bottomY - spanH;
+      const endX = edgeX - dir * spanW;
+
+      ctx.beginPath();
+      ctx.moveTo(edgeX, bottomY);
+      ctx.lineTo(edgeX, peakY + spanH * 0.12);
+      ctx.bezierCurveTo(
+        edgeX - dir * spanW * 0.12, peakY - spanH * 0.06,
+        edgeX - dir * spanW * 0.28, peakY + spanH * 0.18,
+        edgeX - dir * spanW * 0.4, peakY + spanH * 0.32
+      );
+      ctx.bezierCurveTo(
+        edgeX - dir * spanW * 0.62, peakY + spanH * 0.42,
+        edgeX - dir * spanW * 0.72, peakY + spanH * 0.78,
+        endX, bottomY
+      );
+      ctx.closePath();
+      const grad = ctx.createLinearGradient(0, peakY, 0, bottomY);
+      grad.addColorStop(0, '#456b70');
+      grad.addColorStop(0.38, '#234b59');
+      grad.addColorStop(1, '#102d3b');
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(143, 210, 194, .28)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      for (let i = 0; i < 5; i++) {
+        const p = (i + 1) / 6;
+        const rx = edgeX - dir * spanW * (0.12 + p * 0.72);
+        const ry = peakY + spanH * (0.28 + p * 0.58);
+        ctx.beginPath();
+        ctx.ellipse(rx, ry, spanW * (0.035 + (i % 2) * 0.012), spanH * 0.035, dir * 0.18, 0, Math.PI * 2);
+        ctx.fillStyle = i % 2 ? 'rgba(8, 34, 45, .34)' : 'rgba(150, 185, 157, .14)';
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function rebuildReefCache(now) {
+      if (!reefCanvas) {
+        reefCanvas = document.createElement('canvas');
+        reefCtx = reefCanvas.getContext('2d');
+      }
+      const cacheWidth = Math.max(1, Math.round(width * dpr));
+      const cacheHeight = Math.max(1, Math.round(height * dpr));
+      if (reefCanvas.width !== cacheWidth) reefCanvas.width = cacheWidth;
+      if (reefCanvas.height !== cacheHeight) reefCanvas.height = cacheHeight;
+      reefCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      reefCtx.clearRect(0, 0, width, height);
+
+      // Временно подменяем ctx на reefCtx
+      const previousCtx = ctx;
+      // ctx — const, поэтому используем локальный объект-обёртку через параметр.
+      // Проще: рисуем рифы напрямую в reefCtx.
+      const targetCtx = reefCtx;
+      const originalCtx = ctx;
+
+      // Переопределяем глобальную ссылку нельзя (const), поэтому
+      // вызываем drawReef с временной подменой через замыкание.
+      drawReefInto(targetCtx, 0, height, Math.min(width * 0.37, 440), height * 0.25, -1);
+      drawReefInto(targetCtx, width, height, Math.min(width * 0.39, 480), height * 0.28, 1);
+
+      reefCacheTime = now;
+    }
+
+    // Версия drawReef, принимающая контекст явно.
+    function drawReefInto(c, edgeX, bottomY, spanW, spanH, dir) {
+      c.save();
+      const peakY = bottomY - spanH;
+      const endX = edgeX - dir * spanW;
+
+      c.beginPath();
+      c.moveTo(edgeX, bottomY);
+      c.lineTo(edgeX, peakY + spanH * 0.12);
+      c.bezierCurveTo(
+        edgeX - dir * spanW * 0.12, peakY - spanH * 0.06,
+        edgeX - dir * spanW * 0.28, peakY + spanH * 0.18,
+        edgeX - dir * spanW * 0.4, peakY + spanH * 0.32
+      );
+      c.bezierCurveTo(
+        edgeX - dir * spanW * 0.62, peakY + spanH * 0.42,
+        edgeX - dir * spanW * 0.72, peakY + spanH * 0.78,
+        endX, bottomY
+      );
+      c.closePath();
+      const grad = c.createLinearGradient(0, peakY, 0, bottomY);
+      grad.addColorStop(0, '#456b70');
+      grad.addColorStop(0.38, '#234b59');
+      grad.addColorStop(1, '#102d3b');
+      c.fillStyle = grad;
+      c.fill();
+      c.strokeStyle = 'rgba(143, 210, 194, .28)';
+      c.lineWidth = 2;
+      c.stroke();
+
+      for (let i = 0; i < 5; i++) {
+        const p = (i + 1) / 6;
+        const rx = edgeX - dir * spanW * (0.12 + p * 0.72);
+        const ry = peakY + spanH * (0.28 + p * 0.58);
+        c.beginPath();
+        c.ellipse(rx, ry, spanW * (0.035 + (i % 2) * 0.012), spanH * 0.035, dir * 0.18, 0, Math.PI * 2);
+        c.fillStyle = i % 2 ? 'rgba(8, 34, 45, .34)' : 'rgba(150, 185, 157, .14)';
+        c.fill();
+      }
+      c.restore();
+    }
+
+    function updateReefCache(timestamp) {
+      if (!reefCanvas || timestamp - reefCacheTime >= REEF_CACHE_INTERVAL) {
+        rebuildReefCache(timestamp);
+      }
+    }
+
+    function drawFish(f) {
+      ctx.save();
+      ctx.translate(f.x, f.y);
+      const s = f.size;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.58, 0);
+      ctx.lineTo(-s * 1.28, -s * 0.48);
+      ctx.lineTo(-s * 1.18, 0);
+      ctx.lineTo(-s * 1.28, s * 0.48);
+      ctx.lineTo(-s * 0.58, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(0, 0, s, s * 0.48, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    /* =========================================================
+       ГЛАВНЫЙ ЦИКЛ
+       ========================================================= */
+    function render(timestamp) {
+      if (document.hidden) {
+        running = false;
+        return;
+      }
+
+      const delta = lastFrame ? Math.max(0, timestamp - lastFrame) : 16.67;
+      lastFrame = timestamp;
+      frameStep = delta / 16.67;
+      time += delta / 1000;
+      if (mascot.happyTimer > 0) {
+        mascot.happyTimer = Math.max(0, mascot.happyTimer - delta / 1000);
+      }
+
+      const smoothing = 1 - Math.pow(0.96, frameStep);
+      mouseX += (targetMouseX - mouseX) * smoothing;
+      mouseY += (targetMouseY - mouseY) * smoothing;
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Ступенчатый градиент моря
+      ctx.fillStyle = '#062b49';
+      ctx.fillRect(0, 0, width, height);
+      ctx.fillStyle = '#083653';
+      ctx.fillRect(0, height * 0.14, width, height * 0.19);
+      ctx.fillStyle = '#0a3f5e';
+      ctx.fillRect(0, height * 0.33, width, height * 0.08);
+      ctx.fillStyle = '#0b4565';
+      ctx.fillRect(0, height * 0.41, width, height * 0.27);
+      ctx.fillStyle = '#0e4d6e';
+      ctx.fillRect(0, height * 0.68, width, height * 0.07);
+      ctx.fillStyle = '#105477';
+      ctx.fillRect(0, height * 0.75, width, height * 0.18);
+
+      drawSurface();
+
+      // Кэш рифов
+      updateReefCache(timestamp);
+
+      fishes.forEach(f => {
+        f.x += f.speed * frameStep;
+        if (f.speed > 0 && f.x > width + 25) f.x = -25;
+        if (f.speed < 0 && f.x < -25) f.x = width + 25;
+        drawFish(f);
+      });
+
+      drawSeabed(time);
+
+      // Маскот рисуется на отдельном слое
+      mascotCtx.clearRect(0, 0, width, height);
+      const baseH = height * 0.87;
+      const mascotX = width * 0.64;
+      const mascotY = baseH + (height - baseH) * 0.32;
+      drawRedFluffyMascot(mascotX, mascotY, time);
+
+      bubbles.forEach(b => {
+        b.y -= b.speed * frameStep;
+        b.x += Math.sin(time * 1.4 + b.phase) * b.wobble * 0.28;
+        if (b.y < -b.r * 2) {
+          b.y = height + b.r * 2;
+          b.x = b.respawnX;
+        }
+        drawBubble(b);
+      });
+
+      // Кэш рифов накладываем поверх фона, но под дном и маскотом.
+      // (В исходной версии рифы рисовались в отдельный кэш, но не
+      // накладывались на основной canvas — добавляем это.)
+      if (reefCanvas) {
+        ctx.drawImage(reefCanvas, 0, 0, width, height);
+      }
+
+      updateAdaptiveText(timestamp);
+
+      rafId = requestAnimationFrame(render);
+      if (resolveCanvasReady) {
+        resolveCanvasReady();
+        resolveCanvasReady = null;
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      resize();
+      lastFrame = 0;
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !running) {
+        running = true;
+        lastFrame = 0;
+        rafId = requestAnimationFrame(render);
+      }
     });
 
-    requestAnimationFrame(render);
-    if (resolveCanvasReady) {
-      resolveCanvasReady();
-      resolveCanvasReady = null;
-    }
-  }
-
-  window.addEventListener('resize', () => {
     resize();
-    lastFrame = 0;
-  }, { passive: true });
-
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) {
-      lastFrame = 0;
-      requestAnimationFrame(render);
-    }
-  });
-
-  resize();
-  // Подготавливаем тяжёлый слой рифов до снятия чёрной заставки,
-  // чтобы первый видимый кадр не вызывал резкий скачок нагрузки.
-  requestAnimationFrame(render);
-})();
+    rafId = requestAnimationFrame(render);
+  })();
   </script>
 
   <script>
-    // Убираем чёрный экран только после загрузки страницы, шрифтов,
-    // изображений и завершения запроса site-data.json (или его ошибки).
+    /* =========================================================
+       СНЯТИЕ ЗАГРУЗОЧНОГО ЭКРАНА
+       ========================================================= */
     (() => {
       const loadingScreen = document.getElementById('loading-screen');
       const pageReady = document.readyState === 'complete'
@@ -1862,8 +1526,6 @@ function seededRandom(seed) {
       const canvasReady = window.__canvasReady || Promise.resolve();
 
       Promise.all([pageReady, fontsReady, imagesReady, dataReady, canvasReady]).then(() => {
-        // При первом открытии в этой вкладке просто показываем готовую страницу.
-        // При следующих загрузках запускаем анимацию закрытия и ухода вверх.
         let isFirstLoad = false;
         try {
           isFirstLoad = sessionStorage.getItem('kamushek-intro-seen') !== '1';
@@ -1877,8 +1539,6 @@ function seededRandom(seed) {
           return;
         }
 
-        // Сначала ждём 2 секунды, затем воспроизводим две стадии из Lua-кода.
-        // Вся анимация длится 1,5 секунды: 0,5 с сужение и 1 с схлопывание.
         window.setTimeout(() => {
           requestAnimationFrame(() => requestAnimationFrame(() => {
             loadingScreen.classList.add('is-animating');
@@ -1888,39 +1548,5 @@ function seededRandom(seed) {
       });
     })();
   </script>
-
-  <style id="heading-spacing-and-global-text-stroke">
-    h2, h3 { letter-spacing: 2px !important; }
-    *, *::before, *::after {
-      -webkit-text-stroke: 1.4px rgb(0 69 178) !important;
-    }
-    .news-images {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-      gap: 12px;
-      margin-top: 16px;
-    }
-    
-    .news-image {
-      display: block;
-      width: 100%;
-      max-height: 360px;
-      object-fit: contain;
-      background: #123f45;
-      border: 3px solid var(--mascot-ink);
-      border-radius: 14px;
-      box-shadow: 3px 4px 0 var(--mascot-shadow);
-    }
-    
-    @media (max-width: 500px) {
-      .news-images {
-        grid-template-columns: 1fr;
-      }
-    
-      .news-image {
-        max-height: 300px;
-      }
-    }
-  </style>
 </body>
 </html>
