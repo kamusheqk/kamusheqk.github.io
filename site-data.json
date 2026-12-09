@@ -2,14 +2,14 @@
   "projects": [
     {
       "title": "Hydra Client for DDNet",
-      "status": "В разработке",
+      "status": "Заморожег",
       "description": "Клиент для DDNet с основной фишкой 4 подключений одновременно",
       "url": "https://github.com/mrazigde-cloud?tab=repositories",
       "button": "Посмотреть на GitHub ↗"
     },
     {
       "title": "Google not api",
-      "status": "В разработке",
+      "status": "Заморожен",
       "description": "Проект, похожий на Codex, который позволяет абсолютно бесплатно и без лимитов управлять вашим компьютером",
       "url": "https://github.com/mrazigde-cloud?tab=repositories",
       "button": "Посмотреть на GitHub ↗"
