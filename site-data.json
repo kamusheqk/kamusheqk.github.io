@@ -2,7 +2,7 @@
   "projects": [
     {
       "title": "Hydra Client",
-      "status": "Заморожег",
+      "status": "Заморожен",
       "description": "Клиент для DDNet с основной фишкой 4 подключений одновременно",
       "url": "https://github.com/mrazigde-cloud?tab=repositories",
       "button": "Посмотреть на GitHub ↗"
@@ -17,9 +17,7 @@
   ],
   "update": {
     "status": "Уже вышло",
-    "description": "Программа Google not api полностью перенесена на C++ и работает стабильнее старых версий "
-    "status": "..."
-    "description": "Автор учит C++, обновления пока преостановлены"
+    "description": "Программа Google not api полностью перенесена на C++ и работает стабильнее старых версий"
   },
   "news": [
     {
